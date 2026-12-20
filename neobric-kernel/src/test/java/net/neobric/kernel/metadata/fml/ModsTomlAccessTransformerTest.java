@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -40,7 +40,7 @@ class ModsTomlAccessTransformerTest {
 				"modId=\"examplemod\"",
 				"version=\"1.0.0\"");
 
-		ForgeModsToml parsed = ModsTomlParser.parse(toml);
+		ModsToml parsed = ModsTomlParser.parse(toml);
 		List<String> ats = parsed.getAccessTransformers();
 
 		assertEquals(2, ats.size());

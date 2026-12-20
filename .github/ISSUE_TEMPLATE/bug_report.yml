@@ -6,6 +6,13 @@ body:
       value: |
         Use the title field above to summarize the problem in one sentence.
 
+        > **Before you post:** this form is for reporting a problem with Neobric. Insults, personal
+        > attacks, harassment, campaigns against this or another project, and advertising are not
+        > reports — an issue that opens with one is closed without discussion. Criticism of the
+        > project is welcome; state the problem plainly and it will be treated as a real problem.
+        > See [CONTRIBUTING.md](https://github.com/SYSTEM-WIN-ZDY/Neobric/blob/release-26.2/CONTRIBUTING.md)
+        > for what belongs here.
+
   - type: textarea
     id: description
     attributes:

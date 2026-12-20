@@ -48,7 +48,7 @@ import net.neobric.api.DiscoveredMod;
 import net.neobric.kernel.TestFixtures;
 import net.neobric.kernel.TestFixtures.Fixture;
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 
 /**
  * The kernel's own NeoForge {@code IModInfo} — what {@code ModList.get().getMods()} holds for every mod the kernel

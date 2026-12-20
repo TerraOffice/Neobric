@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.Collections;
 import java.util.Map;

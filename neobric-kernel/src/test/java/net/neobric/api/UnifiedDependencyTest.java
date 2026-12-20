@@ -28,8 +28,8 @@ import org.junit.jupiter.api.Test;
 
 import net.neobric.api.UnifiedDependency.Ordering;
 import net.neobric.api.UnifiedDependency.SideScope;
-import net.neobric.kernel.metadata.forge.ForgeMetadataMapper;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModsTomlMapper;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 
 /**
  * Covers the two axes {@link UnifiedDependency} names but used to drop, and the constraint it used to only carry.
@@ -71,7 +71,7 @@ class UnifiedDependencyTest {
 
 	/**
 	 * End to end from the file: {@code mods.toml} says {@code ordering} and {@code side}, and both used to stop at
-	 * {@code ForgeMetadataMapper}, which built the unified dependency from three of the five fields it had.
+	 * {@code ModsTomlMapper}, which built the unified dependency from three of the five fields it had.
 	 */
 	@Test
 	void theMapperCarriesOrderingAndSideOutOfTheTomlNowInsteadOfDroppingThem() {
@@ -89,7 +89,7 @@ class UnifiedDependencyTest {
 				ordering = "AFTER"
 				side = "CLIENT"
 				""";
-		List<DiscoveredMod> mods = ForgeMetadataMapper.toDiscoveredMods(
+		List<DiscoveredMod> mods = ModsTomlMapper.toDiscoveredMods(
 				ModsTomlParser.parse(new ByteArrayInputStream(toml.getBytes(StandardCharsets.UTF_8))),
 				"1.0.0", "examplemod.jar", List.of(), List.of(), config -> true, Ecosystem.NEOFORGE);
 

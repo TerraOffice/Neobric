@@ -45,7 +45,7 @@ import net.neobric.api.Ecosystem;
 import net.neobric.kernel.TestFixtures;
 import net.neobric.kernel.TestFixtures.Fixture;
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 
 /**
  * The seeded {@code LoadingModList}'s FILES answer what their {@code mods.toml} declares at the top level, as a native

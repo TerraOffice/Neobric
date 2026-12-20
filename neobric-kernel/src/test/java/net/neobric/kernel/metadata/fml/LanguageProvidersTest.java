@@ -1,4 +1,4 @@
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -42,7 +42,7 @@ class LanguageProvidersTest {
 		LanguageProviders.audit(toml("whatever"), "unknown.jar");
 	}
 
-	private static ForgeModsToml toml(String modLoader) {
-		return new ForgeModsToml(modLoader, "[1,)", List.of(), List.of());
+	private static ModsToml toml(String modLoader) {
+		return new ModsToml(modLoader, "[1,)", List.of(), List.of());
 	}
 }

@@ -22,8 +22,8 @@ import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
 import net.neobric.kernel.TestFixtures;
 import net.neobric.kernel.TestFixtures.Fixture;
-import net.neobric.kernel.metadata.forge.ForgeModEntry;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModEntry;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 
 /**
  * NeoForge's own container ({@code "neoforge"}) is described by the entry NeoForge's own manifest declares for itself,
@@ -68,7 +68,7 @@ class CarrierOwnModTest {
 		Path compiled = Path.of(System.getProperty("neobric.testRuntimeClasses", "build/classes/java/runtime"));
 		TestFixtures.requireFile(Fixture.STAGED, carrier, "staged carrier absent");
 		TestFixtures.require(Fixture.GAME_SIDE, Files.isDirectory(compiled), "staged runtime classes absent");
-		ForgeModEntry manifest;
+		ModEntry manifest;
 		try (ZipFile zip = new ZipFile(carrier.toFile())) {
 			manifest = ModsTomlParser.parse(zip.getInputStream(zip.getEntry(CarrierOwnMod.NEOFORGE_MANIFEST))).getMods()
 					.stream().filter(m -> m.getModId().equals("neoforge")).findFirst().orElseThrow();

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.Collections;
 import java.util.List;
@@ -23,24 +23,24 @@ import java.util.Map;
 /**
  * The parsed contents of a Forge {@code META-INF/mods.toml} (or {@code META-INF/neoforge.mods.toml}) file.
  */
-public final class ForgeModsToml {
+public final class ModsToml {
 	private final String modLoader;
 	private final String loaderVersion;
-	private final List<ForgeModEntry> mods;
+	private final List<ModEntry> mods;
 	private final List<String> mixinConfigs;
 	private final List<String> accessTransformers;
 	private final Map<String, Object> configElements;
 
-	public ForgeModsToml(String modLoader, String loaderVersion, List<ForgeModEntry> mods, List<String> mixinConfigs) {
+	public ModsToml(String modLoader, String loaderVersion, List<ModEntry> mods, List<String> mixinConfigs) {
 		this(modLoader, loaderVersion, mods, mixinConfigs, Collections.emptyList());
 	}
 
-	public ForgeModsToml(String modLoader, String loaderVersion, List<ForgeModEntry> mods,
+	public ModsToml(String modLoader, String loaderVersion, List<ModEntry> mods,
 			List<String> mixinConfigs, List<String> accessTransformers) {
 		this(modLoader, loaderVersion, mods, mixinConfigs, accessTransformers, Map.of());
 	}
 
-	public ForgeModsToml(String modLoader, String loaderVersion, List<ForgeModEntry> mods,
+	public ModsToml(String modLoader, String loaderVersion, List<ModEntry> mods,
 			List<String> mixinConfigs, List<String> accessTransformers, Map<String, Object> configElements) {
 		this.modLoader = modLoader;
 		this.loaderVersion = loaderVersion;
@@ -71,7 +71,7 @@ public final class ForgeModsToml {
 	}
 
 	/** The mods declared in this file; usually one, but a single jar may declare several. */
-	public List<ForgeModEntry> getMods() {
+	public List<ModEntry> getMods() {
 		return mods;
 	}
 
@@ -100,7 +100,7 @@ public final class ForgeModsToml {
 
 	@Override
 	public String toString() {
-		return "ForgeModsToml{loader=" + modLoader + " loaderVersion=" + loaderVersion
+		return "ModsToml{loader=" + modLoader + " loaderVersion=" + loaderVersion
 				+ " mods=" + mods + " mixins=" + mixinConfigs + '}';
 	}
 }

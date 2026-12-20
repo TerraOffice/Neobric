@@ -37,7 +37,7 @@ import net.neobric.kernel.classloading.NeobricClassLoader;
 import net.neobric.kernel.classloading.LoaderProbePolicy;
 import net.neobric.kernel.fabric.FabricModDiscovery;
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
-import net.neobric.kernel.metadata.forge.EcosystemVersions;
+import net.neobric.kernel.metadata.fml.EcosystemVersions;
 import net.neobric.kernel.mixin.KernelMixinBootstrap;
 import net.neobric.kernel.mixin.MixinConfigOwners;
 import net.neobric.kernel.transform.ChunkExecutorGuardInjector;
@@ -1717,7 +1717,7 @@ public final class KernelBoot {
 	/**
 	 * Records {@code jar} as Forge-family (if it is) and appends the mixin configs it declares.
 	 *
-	 * <p>De-duplicated per jar: {@code ForgeMetadataMapper} copies one manifest's config list into EVERY
+	 * <p>De-duplicated per jar: {@code ModsTomlMapper} copies one manifest's config list into EVERY
 	 * {@code DiscoveredMod} that manifest declares, so a toml with three {@code [[mods]]} yields the same list three
 	 * times. Cross-jar de-duplication and arbitration happen later, in {@link KernelForgeFamilyMixins}.
 	 *
@@ -1728,11 +1728,11 @@ public final class KernelBoot {
 	private static void collectForgeFamily(NeobricModDiscoverer discoverer, Path jar, List<Path> jars,
 			List<KernelForgeFamilyMixins.ForgeMixinConfig> configs) throws IOException {
 		boolean forgeFamily = false;
-		java.util.Map<Ecosystem, net.neobric.kernel.metadata.forge.ForgeModsToml> tomls = new java.util.HashMap<>();
+		java.util.Map<Ecosystem, net.neobric.kernel.metadata.fml.ModsToml> tomls = new java.util.HashMap<>();
 		try (java.util.jar.JarFile zip = new java.util.jar.JarFile(jar.toFile())) {
 			var entry = zip.getJarEntry(NeobricModDiscoverer.NEOFORGE_MANIFEST);
 			if (entry != null) try (var in = zip.getInputStream(entry)) {
-				tomls.put(Ecosystem.NEOFORGE, net.neobric.kernel.metadata.forge.ModsTomlParser.parse(in));
+				tomls.put(Ecosystem.NEOFORGE, net.neobric.kernel.metadata.fml.ModsTomlParser.parse(in));
 			} catch (RuntimeException unreadable) {
 				// Discovery below records this manifest's failure and yields no mods for its family.
 				Caught.expected(unreadable);
@@ -1745,7 +1745,7 @@ public final class KernelBoot {
 			if (!mod.getEcosystem().isForgeFamily()) continue;
 			forgeFamily = true;
 			for (String config : mod.getMixinConfigs()) {
-				// The mod id is part of the key on purpose. ForgeMetadataMapper copies one manifest's config list
+				// The mod id is part of the key on purpose. ModsTomlMapper copies one manifest's config list
 				// into EVERY DiscoveredMod that manifest declares, so a toml with three [[mods]] offers the same
 				// config under three different ids. Keeping only the first would pick one of them and be quietly
 				// wrong about the other two; keeping all three lets MixinConfigOwners see that nobody owns it

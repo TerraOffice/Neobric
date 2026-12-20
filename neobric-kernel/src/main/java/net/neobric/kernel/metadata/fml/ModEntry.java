@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.Collections;
 import java.util.List;
@@ -23,26 +23,26 @@ import java.util.Map;
 /**
  * One {@code [[mods]]} entry from a Forge {@code mods.toml}, plus its declared dependencies.
  */
-public final class ForgeModEntry {
+public final class ModEntry {
 	private final String modId;
 	private final String version;
 	private final String displayName;
 	private final String description;
-	private final List<ForgeDependency> dependencies;
+	private final List<ModsTomlDependency> dependencies;
 	private final Map<String, Object> properties;
 	private final Map<String, Object> configElements;
 
-	public ForgeModEntry(String modId, String version, String displayName, String description, List<ForgeDependency> dependencies) {
+	public ModEntry(String modId, String version, String displayName, String description, List<ModsTomlDependency> dependencies) {
 		this(modId, version, displayName, description, dependencies, Map.of(), Map.of());
 	}
 
-	public ForgeModEntry(String modId, String version, String displayName, String description,
-			List<ForgeDependency> dependencies, Map<String, Object> properties) {
+	public ModEntry(String modId, String version, String displayName, String description,
+			List<ModsTomlDependency> dependencies, Map<String, Object> properties) {
 		this(modId, version, displayName, description, dependencies, properties, Map.of());
 	}
 
-	public ForgeModEntry(String modId, String version, String displayName, String description,
-			List<ForgeDependency> dependencies, Map<String, Object> properties,
+	public ModEntry(String modId, String version, String displayName, String description,
+			List<ModsTomlDependency> dependencies, Map<String, Object> properties,
 			Map<String, Object> configElements) {
 		this.modId = modId;
 		this.version = version;
@@ -97,12 +97,12 @@ public final class ForgeModEntry {
 		return description;
 	}
 
-	public List<ForgeDependency> getDependencies() {
+	public List<ModsTomlDependency> getDependencies() {
 		return dependencies;
 	}
 
 	@Override
 	public String toString() {
-		return "ForgeModEntry{" + modId + "@" + version + " deps=" + dependencies.size() + '}';
+		return "ModEntry{" + modId + "@" + version + " deps=" + dependencies.size() + '}';
 	}
 }

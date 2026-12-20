@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.Locale;
 
@@ -63,7 +63,7 @@ public final class LanguageProviders {
 	}
 
 	/** Normalised, never null: a manifest with no {@code modLoader} is a Java mod. */
-	public static String of(ForgeModsToml toml) {
+	public static String of(ModsToml toml) {
 		String declared = toml == null ? null : toml.getModLoader();
 		if (declared == null || declared.isBlank()) return JAVA;
 		return declared.strip().toLowerCase(Locale.ROOT);
@@ -82,7 +82,7 @@ public final class LanguageProviders {
 	 * place. Marking either would be the false accusation this project has already made once, from the other direction.
 	 * Every provider that is not FML's own is said the same way, whichever mod ships it.
 	 */
-	public static void audit(ForgeModsToml toml, String source) {
+	public static void audit(ModsToml toml, String source) {
 		String provider = of(toml);
 		if (JAVA.equals(provider)) return;
 

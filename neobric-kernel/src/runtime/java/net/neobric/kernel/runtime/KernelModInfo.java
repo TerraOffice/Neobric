@@ -27,7 +27,7 @@ import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 
 import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 import net.neoforged.neoforgespi.language.IConfigurable;
 import net.neoforged.neoforgespi.language.IModFileInfo;
 import net.neoforged.neoforgespi.language.IModInfo;

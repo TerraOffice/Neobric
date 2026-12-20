@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.io.InputStream;
 import java.io.Reader;
@@ -35,7 +35,7 @@ import net.neobric.api.UnifiedDependency;
  *
  * <p>Written against the public {@code mods.toml} schema using the same TOML library Forge/NeoForge
  * use ({@code night-config}). It deliberately contains no FML source. Output is a plain data model
- * ({@link ForgeModsToml}); turning that into Neobric's unified mod model and feeding the dependency
+ * ({@link ModsToml}); turning that into Neobric's unified mod model and feeding the dependency
  * solver happens in the discovery layer (milestone P4). The one exception is the three tables a mod reads back
  * through FML — {@code [modproperties.<id>]}, the {@code [[mods]]} entry and the file's own top level — which keep
  * the value types FML gives them (see {@link #tableValues}).
@@ -44,15 +44,15 @@ public final class ModsTomlParser {
 	private ModsTomlParser() {
 	}
 
-	public static ForgeModsToml parse(String toml) {
+	public static ModsToml parse(String toml) {
 		return parse(new StringReader(toml));
 	}
 
-	public static ForgeModsToml parse(InputStream in) {
+	public static ModsToml parse(InputStream in) {
 		return parse(new java.io.InputStreamReader(in, StandardCharsets.UTF_8));
 	}
 
-	public static ForgeModsToml parse(Reader reader) {
+	public static ModsToml parse(Reader reader) {
 		UnmodifiableConfig config = new TomlParser().parse(reader);
 
 		String modLoader = getString(config, "modLoader");
@@ -61,12 +61,12 @@ public final class ModsTomlParser {
 		UnmodifiableConfig dependenciesTable = getSubConfig(config, "dependencies");
 		UnmodifiableConfig propertiesTable = getSubConfig(config, "modproperties");
 
-		List<ForgeModEntry> mods = new ArrayList<>();
+		List<ModEntry> mods = new ArrayList<>();
 
 		for (UnmodifiableConfig modConfig : getConfigList(config, "mods")) {
 			String modId = getString(modConfig, "modId");
 
-			ForgeModEntry entry = new ForgeModEntry(
+			ModEntry entry = new ModEntry(
 					modId,
 					getString(modConfig, "version"),
 					getString(modConfig, "displayName"),
@@ -99,7 +99,7 @@ public final class ModsTomlParser {
 
 		// The whole file's top level, shaped the same way: what the owning ModFileInfo's getConfigElement answers
 		// from. Unlit Campfire's ["lithium:options"] is a top-level table, so it is here and in no [[mods]] entry.
-		return new ForgeModsToml(modLoader, loaderVersion, mods, mixinConfigs, accessTransformers, tableValues(config));
+		return new ModsToml(modLoader, loaderVersion, mods, mixinConfigs, accessTransformers, tableValues(config));
 	}
 
 	/**
@@ -178,10 +178,10 @@ public final class ModsTomlParser {
 		return value;
 	}
 
-	private static List<ForgeDependency> parseDependencies(UnmodifiableConfig dependenciesTable, String modId) {
+	private static List<ModsTomlDependency> parseDependencies(UnmodifiableConfig dependenciesTable, String modId) {
 		if (dependenciesTable == null || modId == null) return Collections.emptyList();
 
-		List<ForgeDependency> result = new ArrayList<>();
+		List<ModsTomlDependency> result = new ArrayList<>();
 
 		for (UnmodifiableConfig dep : getConfigList(dependenciesTable, modId)) {
 			// Forge uses `mandatory = true/false`; NeoForge uses `type = "required"/"optional"`. Support both.
@@ -194,7 +194,7 @@ public final class ModsTomlParser {
 				mandatory = getBoolean(dep, "mandatory", true);
 			}
 
-			result.add(new ForgeDependency(
+			result.add(new ModsTomlDependency(
 					getString(dep, "modId"),
 					mandatory,
 					getString(dep, "versionRange"),

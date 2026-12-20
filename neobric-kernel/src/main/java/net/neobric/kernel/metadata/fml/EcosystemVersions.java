@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -33,7 +33,7 @@ import net.neobric.kernel.util.NeobricLog;
  * What version of each ecosystem this instance actually provides, and whether the mods believe it is enough.
  *
  * <p>WHY THIS EXISTS. A genuine NeoForge refuses to launch when a mod's {@code versionRange} on {@code neoforge}
- * is not satisfied, and says so by name. The kernel parses those ranges — {@code ForgeMetadataMapper} translates
+ * is not satisfied, and says so by name. The kernel parses those ranges — {@code ModsTomlMapper} translates
  * every one of them into a Fabric predicate — and then nothing ever evaluates them, so an under-provisioned mod
  * loads and fails later, somewhere else, in a shape that names neither the mod nor the version.
  *
@@ -125,11 +125,11 @@ public final class EcosystemVersions {
 			ZipEntry entry = zip.getEntry(manifestPath);
 			if (entry == null) return;
 
-			ForgeModsToml toml;
+			ModsToml toml;
 			try (InputStream in = zip.getInputStream(entry)) {
 				toml = ModsTomlParser.parse(in);
 			}
-			for (ForgeModEntry mod : toml.getMods()) {
+			for (ModEntry mod : toml.getMods()) {
 				if (!ECOSYSTEMS.contains(mod.getModId())) continue;
 
 				String version = usableVersion(mod.getVersion());
@@ -149,16 +149,16 @@ public final class EcosystemVersions {
 	 * version outside the declared range. Optional dependencies are left alone: a mod that declares one has already
 	 * said it can do without.
 	 */
-	public static void audit(ForgeModsToml toml, String source) {
+	public static void audit(ModsToml toml, String source) {
 		if (toml == null) return;
 
-		for (ForgeModEntry mod : toml.getMods()) {
-			for (ForgeDependency dep : mod.getDependencies()) {
+		for (ModEntry mod : toml.getMods()) {
+			for (ModsTomlDependency dep : mod.getDependencies()) {
 				if (!dep.isMandatory()) continue;
 
 				String have = provided(dep.getModId());
 				if (have == null) continue; // not an ecosystem we claim to provide — not ours to judge
-				if (ForgeVersionRange.satisfies(dep.getVersionRange(), have)) continue;
+				if (MavenVersionRange.satisfies(dep.getVersionRange(), have)) continue;
 
 				String detail = mod.getModId() + " requires " + dep.getModId() + " " + dep.getVersionRange()
 						+ " but this instance provides " + have;

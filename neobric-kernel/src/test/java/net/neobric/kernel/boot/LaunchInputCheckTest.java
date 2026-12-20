@@ -485,7 +485,7 @@ class LaunchInputCheckTest {
 	private static final String[][] READERS = {
 			{"net/neobric/kernel/boot/KernelBoot", "detectGameVersion"},
 			{"net/neobric/kernel/boot/DuplicateModArbiter", "arbitrate"},
-			{"net/neobric/kernel/metadata/forge/EcosystemVersions", "record"},
+			{"net/neobric/kernel/metadata/fml/EcosystemVersions", "record"},
 			{"net/neobric/kernel/boot/KernelBoot", "discoverForgeFamilyModJars"},
 			{"net/neobric/kernel/boot/PassiveSeeder", "arbitratedForgeFamilyMods"},
 			// Reads the Forge-family jars' requirements when there is no plan, then KernelFabricEcosystem.scan.

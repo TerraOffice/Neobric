@@ -24,7 +24,7 @@ import net.neobric.kernel.util.Caught;
  * or a Forge-family {@code [[dependencies]]} entry.
  *
  * <p>The {@link #getVersionConstraint() version constraint} is a Fabric-style predicate ({@code ">=0.15.0"},
- * {@code ">=47 <48"}); Maven ranges are translated into that form by {@code ForgeVersionRangeTranslator} when the
+ * {@code ">=47 <48"}); Maven ranges are translated into that form by {@code MavenVersionRangeTranslator} when the
  * dependency is built. {@link #isSatisfiedBy} evaluates it, so a caller never has to know which ecosystem the
  * requirement came from — that is what makes this "unified" rather than merely "shared".
  *

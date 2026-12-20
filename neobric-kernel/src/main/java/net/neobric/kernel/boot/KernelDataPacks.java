@@ -317,9 +317,9 @@ public final class KernelDataPacks {
 			}
 			List<String> ids = new ArrayList<>(), versions = new ArrayList<>();
 			try (var in = new java.io.ByteArrayInputStream(toml)) {
-				for (var mod : net.neobric.kernel.metadata.forge.ModsTomlParser.parse(in).getMods()) {
+				for (var mod : net.neobric.kernel.metadata.fml.ModsTomlParser.parse(in).getMods()) {
 					ids.add(mod.getModId());
-					versions.add(net.neobric.kernel.metadata.forge.ModsTomlParser.resolveVersion(mod.getVersion(), jarVersion));
+					versions.add(net.neobric.kernel.metadata.fml.ModsTomlParser.resolveVersion(mod.getVersion(), jarVersion));
 				}
 			}
 			return knownPack(Ecosystem.NEOFORGE, ids, versions);

@@ -31,8 +31,8 @@ import java.util.zip.ZipFile;
 
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
 import net.neobric.kernel.discovery.ModFileScanner;
-import net.neobric.kernel.metadata.forge.ForgeModEntry;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModEntry;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 import net.neoforged.fml.jarcontents.JarContents;
@@ -306,7 +306,7 @@ public final class KernelModFile implements IModFile {
 			if (entry == null) return List.of();
 			List<String> ids = new ArrayList<>();
 			try (InputStream in = zip.getInputStream(entry)) {
-				for (ForgeModEntry mod : ModsTomlParser.parse(in).getMods()) {
+				for (ModEntry mod : ModsTomlParser.parse(in).getMods()) {
 					if (mod.getModId() != null && !ids.contains(mod.getModId())) ids.add(mod.getModId());
 				}
 			}

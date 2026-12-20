@@ -39,7 +39,7 @@ import net.neobric.kernel.discovery.MetadataFailures;
 import net.neobric.kernel.discovery.ModAnnotationScanner;
 import net.neobric.kernel.fabric.FabricModMetadataParser;
 import net.neobric.kernel.fabric.KernelModMetadata;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 
