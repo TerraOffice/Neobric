@@ -294,7 +294,7 @@ final class CandidateContractScanner {
 				if (!hard && !"discouraged".equalsIgnoreCase(type.trim()) || modId.isBlank()) continue;
 				if (!UnifiedDependency.SideScope.parse(dependency.getOrElse("side", (String) null)).includes(side == EnvType.SERVER ? Side.DEDICATED_SERVER : Side.CLIENT)) continue;
 				String constraint;
-				try { constraint = net.neobric.kernel.metadata.forge.ForgeVersionRangeTranslator.toFabricPredicate(dependency.getOrElse("versionRange", (String) null)); }
+				try { constraint = net.neobric.kernel.metadata.fml.MavenVersionRangeTranslator.toFabricPredicate(dependency.getOrElse("versionRange", (String) null)); }
 				catch (IllegalArgumentException malformed) {
 					Caught.warn(malformed, "[Neobric/Arbitration] %s's %s entry for %s has an unreadable versionRange; it "
 							+ "applies to every version", jar.jar.getFileName(), type.trim(), modId);

@@ -35,9 +35,9 @@ import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
 import net.neobric.api.ModCatalog;
 import net.neobric.api.ModIconRegistry;
-import net.neobric.kernel.metadata.forge.ForgeModEntry;
-import net.neobric.kernel.metadata.forge.ForgeModsToml;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModEntry;
+import net.neobric.kernel.metadata.fml.ModsToml;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.discovery.LoaderKind;
 import net.neobric.kernel.discovery.MetadataFailures;
 import net.neobric.kernel.util.Caught;
@@ -217,11 +217,11 @@ public final class KernelModCatalog {
 		for (String name : new String[] {"META-INF/neoforge.mods.toml", "META-INF/mods.toml"}) {
 			ZipEntry entry = zip.getEntry(name);
 			if (entry == null) continue;
-			ForgeModsToml toml;
+			ModsToml toml;
 			try (InputStream in = zip.getInputStream(entry)) {
 				toml = ModsTomlParser.parse(in);
 			}
-			for (ForgeModEntry mod : toml.getMods()) {
+			for (ModEntry mod : toml.getMods()) {
 				if (mod.getModId() == null) continue;
 				out.putIfAbsent(mod.getModId(), new Display(orEmpty(mod.getDisplayName()),
 						orEmpty(mod.getDescription()), List.of(), ""));

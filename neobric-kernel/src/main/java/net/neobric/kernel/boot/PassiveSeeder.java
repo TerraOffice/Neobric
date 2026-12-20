@@ -39,7 +39,7 @@ import net.neobric.api.ModPresence;
 import net.neobric.api.Side;
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
 import net.neobric.kernel.discovery.ModFileScanner;
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 
@@ -218,7 +218,7 @@ public final class PassiveSeeder {
 		if (gameVersion != null && !gameVersion.isBlank()) {
 			args.add("--fml.mcVersion"); args.add(gameVersion);
 		}
-		String neoVersion = net.neobric.kernel.metadata.forge.EcosystemVersions.provided("neoforge");
+		String neoVersion = net.neobric.kernel.metadata.fml.EcosystemVersions.provided("neoforge");
 		if (neoVersion != null && !neoVersion.isBlank()) {
 			args.add("--fml.neoForgeVersion"); args.add(neoVersion);
 		}

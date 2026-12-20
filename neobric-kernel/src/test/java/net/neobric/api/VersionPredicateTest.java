@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import net.neobric.kernel.metadata.forge.ForgeVersionRangeTranslator;
+import net.neobric.kernel.metadata.fml.MavenVersionRangeTranslator;
 
 /**
  * Covers the evaluator that makes a {@link UnifiedDependency}'s constraint mean something.
@@ -184,15 +184,15 @@ class VersionPredicateTest {
 	 */
 	@Test
 	void aTranslatedMavenRangeEvaluatesTheWayTheRangeMeant() {
-		String predicate = ForgeVersionRangeTranslator.toFabricPredicate("[47,48)");
+		String predicate = MavenVersionRangeTranslator.toFabricPredicate("[47,48)");
 		assertTrue(VersionPredicate.matches(predicate, "47.1.3"));
 		assertFalse(VersionPredicate.matches(predicate, "48.0.0"));
 		assertFalse(VersionPredicate.matches(predicate, "46.9.9"));
 
-		String soft = ForgeVersionRangeTranslator.toFabricPredicate("47");
+		String soft = MavenVersionRangeTranslator.toFabricPredicate("47");
 		assertTrue(VersionPredicate.matches(soft, "49"), "a bare Maven version is a floor, not an equality");
 
-		String exact = ForgeVersionRangeTranslator.toFabricPredicate("[47]");
+		String exact = MavenVersionRangeTranslator.toFabricPredicate("[47]");
 		assertTrue(VersionPredicate.matches(exact, "47"));
 		assertFalse(VersionPredicate.matches(exact, "47.1"));
 	}

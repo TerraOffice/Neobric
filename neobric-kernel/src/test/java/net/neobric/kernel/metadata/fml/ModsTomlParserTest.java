@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -41,7 +41,7 @@ import net.neobric.kernel.TestFixtures;
 import net.neobric.kernel.TestFixtures.Fixture;
 
 class ModsTomlParserTest {
-	private ForgeModsToml parseSample() {
+	private ModsToml parseSample() {
 		try (InputStream in = getClass().getResourceAsStream("/forge/sample.mods.toml")) {
 			assertNotNull(in, "sample.mods.toml fixture missing");
 			return ModsTomlParser.parse(in);
@@ -82,8 +82,8 @@ class ModsTomlParserTest {
 				version="1.0"
 				""";
 
-		ForgeModsToml parsed = ModsTomlParser.parse(toml);
-		ForgeModEntry iris = parsed.getMods().get(0);
+		ModsToml parsed = ModsTomlParser.parse(toml);
+		ModEntry iris = parsed.getMods().get(0);
 		assertEquals("iris", iris.getModId());
 
 		Map<String, Object> properties = iris.getProperties();
@@ -133,8 +133,8 @@ class ModsTomlParserTest {
 				version="1.0"
 				""";
 
-		ForgeModsToml parsed = ModsTomlParser.parse(toml);
-		ForgeModEntry iris = parsed.getMods().get(0);
+		ModsToml parsed = ModsTomlParser.parse(toml);
+		ModEntry iris = parsed.getMods().get(0);
 		assertEquals("iris", iris.getModId());
 
 		Map<String, Object> entry = iris.getConfigElements();
@@ -205,7 +205,7 @@ class ModsTomlParserTest {
 	 */
 	@Test
 	void theFilesTopLevelKeepsUnlitCampfiresLithiumOptions() throws Exception {
-		ForgeModsToml toml;
+		ModsToml toml;
 		try (InputStream in = getClass().getResourceAsStream("/forge/unlitcampfire.neoforge.mods.toml")) {
 			toml = ModsTomlParser.parse(in);
 		}
@@ -238,10 +238,10 @@ class ModsTomlParserTest {
 
 	static final String LIBJF_TRANSLATE = "/forge/libjf-translate-v1.neoforge.mods.toml";
 
-	private ForgeModEntry libjfTranslate() {
+	private ModEntry libjfTranslate() {
 		try (InputStream in = getClass().getResourceAsStream(LIBJF_TRANSLATE)) {
 			assertNotNull(in, LIBJF_TRANSLATE + " fixture missing");
-			ForgeModEntry entry = ModsTomlParser.parse(in).getMods().get(0);
+			ModEntry entry = ModsTomlParser.parse(in).getMods().get(0);
 			assertEquals("libjf_translate_v1", entry.getModId());
 			return entry;
 		} catch (java.io.IOException e) {
@@ -257,7 +257,7 @@ class ModsTomlParserTest {
 
 	@Test
 	void parsesLoaderHeader() {
-		ForgeModsToml toml = parseSample();
+		ModsToml toml = parseSample();
 
 		assertEquals("javafml", toml.getModLoader());
 		assertEquals("[47,)", toml.getLoaderVersion());
@@ -266,7 +266,7 @@ class ModsTomlParserTest {
 
 	@Test
 	void parsesModEntry() {
-		ForgeModEntry mod = parseSample().getMods().get(0);
+		ModEntry mod = parseSample().getMods().get(0);
 
 		assertEquals("examplemod", mod.getModId());
 		assertEquals("Example Mod", mod.getDisplayName());
@@ -276,23 +276,23 @@ class ModsTomlParserTest {
 
 	@Test
 	void resolvesJarVersionPlaceholder() {
-		ForgeModEntry mod = parseSample().getMods().get(0);
+		ModEntry mod = parseSample().getMods().get(0);
 		assertEquals("3.2.1", ModsTomlParser.resolveVersion(mod.getVersion(), "3.2.1"));
 	}
 
 	@Test
 	void parsesDependenciesIncludingOptionalAndSide() {
-		ForgeModEntry mod = parseSample().getMods().get(0);
+		ModEntry mod = parseSample().getMods().get(0);
 
 		assertEquals(3, mod.getDependencies().size());
 
-		ForgeDependency forge = mod.getDependencies().get(0);
+		ModsTomlDependency forge = mod.getDependencies().get(0);
 		assertEquals("forge", forge.getModId());
 		assertTrue(forge.isMandatory());
 		assertEquals("[47,)", forge.getVersionRange());
 		assertEquals(UnifiedDependency.SideScope.BOTH, forge.getSideScope());
 
-		ForgeDependency jei = mod.getDependencies().get(2);
+		ModsTomlDependency jei = mod.getDependencies().get(2);
 		assertEquals("jei", jei.getModId());
 		assertFalse(jei.isMandatory());
 		assertEquals(UnifiedDependency.Ordering.AFTER, jei.getOrdering());

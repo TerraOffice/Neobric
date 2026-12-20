@@ -31,7 +31,7 @@ import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
 import net.neobric.api.ModPresence;
 import net.neobric.api.UnifiedDependency;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.TestFixtures;
 import net.neobric.kernel.TestFixtures.Fixture;
 import org.junit.jupiter.api.AfterEach;

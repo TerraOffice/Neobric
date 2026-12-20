@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 import net.neoforged.neoforgespi.language.IConfigurable;
 
 /**

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import net.neobric.api.UnifiedDependency;
 import net.neobric.api.UnifiedDependency.Ordering;
@@ -24,21 +24,21 @@ import net.neobric.api.UnifiedDependency.SideScope;
  * One {@code [[dependencies.<modId>]]} entry from a Forge {@code mods.toml}.
  *
  * <p>This is the raw, clean-room representation: the Maven {@link #getVersionRange() version range} exactly as
- * the file wrote it. {@code ForgeMetadataMapper} translates it into a {@link UnifiedDependency}, whose predicate
+ * the file wrote it. {@code ModsTomlMapper} translates it into a {@link UnifiedDependency}, whose predicate
  * dialect is the one Neobric evaluates.
  *
  * <p>The {@link #getOrdering() ordering} and {@link #getSideScope() side} axes are the unified enums rather than
  * Forge-specific copies. They were Forge-specific once, which meant two identical three-valued enums with two
  * identical parsers — and a mapper that could only cross the gap by dropping them, which is exactly what it did.
  */
-public final class ForgeDependency {
+public final class ModsTomlDependency {
 	private final String modId;
 	private final boolean mandatory;
 	private final String versionRange;
 	private final Ordering ordering;
 	private final SideScope side;
 
-	public ForgeDependency(String modId, boolean mandatory, String versionRange, Ordering ordering, SideScope side) {
+	public ModsTomlDependency(String modId, boolean mandatory, String versionRange, Ordering ordering, SideScope side) {
 		this.modId = modId;
 		this.mandatory = mandatory;
 		this.versionRange = versionRange == null ? "" : versionRange;
@@ -70,7 +70,7 @@ public final class ForgeDependency {
 
 	@Override
 	public String toString() {
-		return "ForgeDependency{" + modId
+		return "ModsTomlDependency{" + modId
 				+ (mandatory ? " (mandatory)" : " (optional)")
 				+ " range=" + versionRange
 				+ " ordering=" + ordering

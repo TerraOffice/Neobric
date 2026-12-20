@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
-class ForgeVersionRangeTranslatorTest {
+class MavenVersionRangeTranslatorTest {
 	private static String t(String mavenRange) {
-		return ForgeVersionRangeTranslator.toFabricPredicate(mavenRange);
+		return MavenVersionRangeTranslator.toFabricPredicate(mavenRange);
 	}
 
 	@Test

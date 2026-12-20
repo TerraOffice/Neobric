@@ -31,7 +31,7 @@ import net.neobric.api.Ecosystem;
 import net.neobric.api.Side;
 import net.neobric.api.UnifiedDependency;
 import net.neobric.kernel.discovery.NeobricModDiscoverer;
-import net.neobric.kernel.metadata.forge.EcosystemVersions;
+import net.neobric.kernel.metadata.fml.EcosystemVersions;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 

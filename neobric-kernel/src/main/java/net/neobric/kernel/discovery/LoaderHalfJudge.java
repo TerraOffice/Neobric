@@ -45,9 +45,9 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.electronwill.nightconfig.json.JsonFormat;
 
 import net.neobric.api.Ecosystem;
-import net.neobric.kernel.metadata.forge.ForgeModEntry;
-import net.neobric.kernel.metadata.forge.ForgeModsToml;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModEntry;
+import net.neobric.kernel.metadata.fml.ModsToml;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 
 /**
@@ -375,7 +375,7 @@ public final class LoaderHalfJudge {
 	}
 
 	private static Half neoForgeHalf(Contents contents) {
-		ForgeModsToml toml;
+		ModsToml toml;
 		try {
 			toml = ModsTomlParser.parse(new ByteArrayInputStream(contents.files.get(NEOFORGE_MANIFEST)));
 		} catch (RuntimeException unreadable) {
@@ -444,7 +444,7 @@ public final class LoaderHalfJudge {
 	 * has something; the cases are spelled out where {@link #neoForgeHalf} calls this. {@code lowcode}: the half declares
 	 * lowcodefml, so its entry class is NeoForge's own "no code" and only its mixins can make it fake.
 	 */
-	private static String fakeNeoForgePayload(Contents contents, ForgeModsToml toml, Set<String> entries, boolean lowcode) {
+	private static String fakeNeoForgePayload(Contents contents, ModsToml toml, Set<String> entries, boolean lowcode) {
 		List<String> carried = toml.getMixinConfigs().stream().filter(contents::hasFile).toList();
 		if (!carried.isEmpty()) {
 			// Mixin applies every listed class and constructs the config's plugin, so those are what NeoForge would run.
@@ -553,7 +553,7 @@ public final class LoaderHalfJudge {
 		String name = "";
 		String detail = "a MinecraftForge mods.toml";
 		try {
-			ForgeModsToml toml = ModsTomlParser.parse(new ByteArrayInputStream(contents.files.get(FORGE_MANIFEST)));
+			ModsToml toml = ModsTomlParser.parse(new ByteArrayInputStream(contents.files.get(FORGE_MANIFEST)));
 			ids = ids(toml);
 			name = name(toml);
 			if (!ids.isEmpty()) detail += " declaring " + String.join(", ", ids);
@@ -575,16 +575,16 @@ public final class LoaderHalfJudge {
 				detail + " — Neobric no longer loads MinecraftForge mods");
 	}
 
-	private static List<String> ids(ForgeModsToml toml) {
+	private static List<String> ids(ModsToml toml) {
 		List<String> ids = new ArrayList<>();
-		for (ForgeModEntry mod : toml.getMods()) {
+		for (ModEntry mod : toml.getMods()) {
 			if (mod.getModId() != null && !mod.getModId().isBlank() && !ids.contains(mod.getModId())) ids.add(mod.getModId());
 		}
 		return ids;
 	}
 
-	private static String name(ForgeModsToml toml) {
-		for (ForgeModEntry mod : toml.getMods()) {
+	private static String name(ModsToml toml) {
+		for (ModEntry mod : toml.getMods()) {
 			if (mod.getDisplayName() != null && !mod.getDisplayName().isBlank()) return mod.getDisplayName();
 			if (mod.getModId() != null && !mod.getModId().isBlank()) return mod.getModId();
 		}

@@ -62,12 +62,12 @@ class KernelCustomValueTest {
 	@Test
 	void aForgeFamilyModsNestedTablesReadTheSameAsCustomValuesInEitherShape() throws Exception {
 		Map<String, Object> asFmlGivesIt = libjfTranslateProperties();
-		System.setProperty(net.neobric.kernel.metadata.forge.ModsTomlParser.NIGHT_CONFIG_TABLES, "off");
+		System.setProperty(net.neobric.kernel.metadata.fml.ModsTomlParser.NIGHT_CONFIG_TABLES, "off");
 		Map<String, Object> flattened;
 		try {
 			flattened = libjfTranslateProperties();
 		} finally {
-			System.clearProperty(net.neobric.kernel.metadata.forge.ModsTomlParser.NIGHT_CONFIG_TABLES);
+			System.clearProperty(net.neobric.kernel.metadata.fml.ModsTomlParser.NIGHT_CONFIG_TABLES);
 		}
 		assertTrue(asFmlGivesIt.get("libjf:config") instanceof com.electronwill.nightconfig.core.Config);
 		assertTrue(flattened.get("libjf:config") instanceof LinkedHashMap);
@@ -84,7 +84,7 @@ class KernelCustomValueTest {
 	private static Map<String, Object> libjfTranslateProperties() throws Exception {
 		try (java.io.InputStream in = KernelCustomValueTest.class.getResourceAsStream(
 				"/forge/libjf-translate-v1.neoforge.mods.toml")) {
-			return net.neobric.kernel.metadata.forge.ModsTomlParser.parse(in).getMods().get(0).getProperties();
+			return net.neobric.kernel.metadata.fml.ModsTomlParser.parse(in).getMods().get(0).getProperties();
 		}
 	}
 

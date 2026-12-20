@@ -12,9 +12,9 @@ import java.util.zip.ZipEntry;
 
 import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
-import net.neobric.kernel.metadata.forge.ForgeMetadataMapper;
-import net.neobric.kernel.metadata.forge.ForgeModsToml;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModsTomlMapper;
+import net.neobric.kernel.metadata.fml.ModsToml;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 
 /**
@@ -44,7 +44,7 @@ public final class CarrierOwnMod {
 		DiscoveredMod declared = declared(runtimeJars, NEOFORGE_ID, Ecosystem.NEOFORGE, NEOFORGE_MANIFEST);
 		if (declared != null) return declared;
 		return new DiscoveredMod(Ecosystem.NEOFORGE, NEOFORGE_ID,
-				net.neobric.kernel.metadata.forge.EcosystemVersions.provided(NEOFORGE_ID), Ecosystem.NEOFORGE.displayName(),
+				net.neobric.kernel.metadata.fml.EcosystemVersions.provided(NEOFORGE_ID), Ecosystem.NEOFORGE.displayName(),
 				List.of(), List.of(), null, null);
 	}
 
@@ -56,14 +56,14 @@ public final class CarrierOwnMod {
 			try (JarFile file = new JarFile(jar.toFile())) {
 				ZipEntry entry = file.getEntry(manifest);
 				if (entry == null) continue;
-				ForgeModsToml toml;
+				ModsToml toml;
 				try (InputStream in = file.getInputStream(entry)) {
 					toml = ModsTomlParser.parse(in);
 				}
 				Manifest jarManifest = file.getManifest();
 				String jarVersion = jarManifest == null ? null
 						: jarManifest.getMainAttributes().getValue("Implementation-Version");
-				for (DiscoveredMod mod : ForgeMetadataMapper.toDiscoveredMods(toml, jarVersion, jar.toString(),
+				for (DiscoveredMod mod : ModsTomlMapper.toDiscoveredMods(toml, jarVersion, jar.toString(),
 						toml.getAccessTransformers(), List.of(), config -> true, family)) {
 					if (modId.equals(mod.getId())) return mod;
 				}

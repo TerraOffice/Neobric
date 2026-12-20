@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import net.neobric.api.VersionPredicate;
 
@@ -22,14 +22,14 @@ import net.neobric.api.VersionPredicate;
  * Evaluates a Maven version range — the syntax {@code mods.toml} writes {@code versionRange} in — against a
  * concrete version.
  *
- * <p>{@link ForgeVersionRangeTranslator} converts the same syntax into Fabric's predicate STRING, which is what a
+ * <p>{@link MavenVersionRangeTranslator} converts the same syntax into Fabric's predicate STRING, which is what a
  * Fabric-shaped metadata object wants. This answers the other question: is it actually satisfied, here, now.
  *
  * <p>Only the RANGE syntax is Forge's. Ordering versions is not — {@link VersionPredicate} holds the segment
  * rules for every ecosystem, and this compares through it.
  */
-public final class ForgeVersionRange {
-	private ForgeVersionRange() {
+public final class MavenVersionRange {
+	private MavenVersionRange() {
 	}
 
 	/**

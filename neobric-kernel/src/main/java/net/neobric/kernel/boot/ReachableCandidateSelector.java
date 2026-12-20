@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import java.util.*;
 import net.neobric.api.Ecosystem;
 import net.neobric.api.VersionPredicate;
-import net.neobric.kernel.metadata.forge.ForgeVersionRangeTranslator;
+import net.neobric.kernel.metadata.fml.MavenVersionRangeTranslator;
 import net.neobric.kernel.util.Caught;
 import org.sat4j.core.VecInt;
 import org.sat4j.minisat.SolverFactory;
@@ -76,7 +76,7 @@ final class ReachableCandidateSelector {
 			boolean malformed = false;
 			// Hand-written metadata.json can carry "[1.0" or "[]". The legacy extractor never parsed ranges and
 			// loaded such packs; one bad constraint must leave its choice unproved, not abort the whole boot.
-			try { predicate = ForgeVersionRangeTranslator.toFabricPredicate(range); }
+			try { predicate = MavenVersionRangeTranslator.toFabricPredicate(range); }
 			catch (IllegalArgumentException unparseable) { Caught.expected(unparseable); predicate = "*"; malformed = true; }
 			boolean unreadable = malformed || "*".equals(predicate) && range != null && !range.isBlank()
 					&& !Set.of("*", "(,)", "[,)", "(,]", "[,]").contains(range);

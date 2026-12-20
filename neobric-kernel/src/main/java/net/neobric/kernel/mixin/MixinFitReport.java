@@ -39,8 +39,8 @@ import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
 import net.neobric.kernel.metadata.fabric.FabricModJsonReader;
-import net.neobric.kernel.metadata.forge.ForgeMetadataMapper;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.ModsTomlMapper;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 
 /**
@@ -205,7 +205,7 @@ public final class MixinFitReport {
 			}
 			byte[] toml = content.get("META-INF/neoforge.mods.toml");
 			if (toml == null) return null;
-			List<DiscoveredMod> mods = ForgeMetadataMapper.toDiscoveredMods(ModsTomlParser.parse(new ByteArrayInputStream(toml)),
+			List<DiscoveredMod> mods = ModsTomlMapper.toDiscoveredMods(ModsTomlParser.parse(new ByteArrayInputStream(toml)),
 					"0", source, List.of(), List.of(), config -> true, platform);
 			return mods.size() == 1 ? mods.get(0) : null;
 		} catch (RuntimeException unreadable) {

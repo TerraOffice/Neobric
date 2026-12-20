@@ -25,7 +25,7 @@ import net.neobric.kernel.util.Caught;
  * ({@code ">=0.15.0"}, {@code ">=47 <48"}, {@code "~1.2.3"}) and the Forge families' Maven ranges
  * ({@code "[47,48)"}). {@link UnifiedDependency} normalises to the Fabric dialect because that is the one that can
  * express everything the other can; this evaluates it. Maven ranges are parsed by
- * {@code ForgeVersionRangeTranslator} on the way in, so nothing downstream has to know which ecosystem a
+ * {@code MavenVersionRangeTranslator} on the way in, so nothing downstream has to know which ecosystem a
  * requirement came from — which is the entire point of a unified dependency.
  *
  * <p><b>Comparison</b> splits on {@code .} and {@code -}, ignores {@code +} build metadata, and compares

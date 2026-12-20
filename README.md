@@ -2,40 +2,59 @@
 
 English | [简体中文](README.zh-CN.md)
 
-**One Minecraft instance that runs Fabric mods, Forge mods and NeoForge mods at the same time.**
+**One Minecraft instance that runs Fabric mods and NeoForge mods at the same time.**
 
 Version 0.3.18 · Minecraft 26.3
 
+## Supported versions
+
+Neobric has a separate release for each Minecraft version it supports, and each release is built
+against exactly one of them:
+
+| Minecraft | Loader | Release |
+| --- | --- | --- |
+| **26.2** | 0.3.18 | [`[26.2]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.2) |
+| **26.3** | 0.3.18 | [`[26.3]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.3) |
+
+Download the installer from the release that matches the Minecraft version you want to play. An
+installer from one release cannot start the other version's game. Nothing else is different: the mods
+you put in `mods/` are the ones built for that Minecraft version, as with any loader.
+
+You are reading this on `main`, which is the source of the 26.3 release. The 26.2 release is built from
+`release-26.2`.
+
 ## What it does
 
-Minecraft mods come in three kinds, and normally you have to pick one. A mod is built for **Fabric**, or
-for **Forge**, or for **NeoForge**, and it only works on the one it was built for. Put a Fabric mod into
-a Forge game and nothing happens. So most people keep several separate setups, and whichever one they
-start, most of their mods are sitting in the other ones.
+Minecraft mods come in several kinds, and normally you have to pick one. A mod is built for **Fabric**
+or for **NeoForge**, and it only works on the one it was built for. Put a Fabric mod into a NeoForge
+game and nothing happens. So most people keep several separate setups, and whichever one they start,
+most of their mods are sitting in the other ones.
 
-Neobric is a fourth thing you install instead of those three. You put **every** mod into **one** folder —
-Fabric, Forge and NeoForge mixed together, no sorting. Neobric opens each file, works out what kind
-it is, and loads it. All of them are running in the same world at the same time.
+Neobric is a third thing you install instead of those two. You put **every** mod into **one** folder —
+Fabric and NeoForge mixed together, no sorting. Neobric opens each file, works out what kind it is, and
+loads it. All of them are running in the same world at the same time.
 
 It also gives you one list of everything you have installed. The pause menu and the title screen get a
-Neobric mods button, and from that list you can open a mod's own settings screen, whichever of the
-three it belongs to (for Fabric mods, only when Mod Menu is installed too).
+Neobric mods button, and from that list you can open a mod's own settings screen, whichever of the two
+it belongs to (for Fabric mods, only when Mod Menu is installed too).
 
-**You may have heard of Kilt or Sinytra Connector.** Those are mods you add to a normal loader, and they
-re-create one side's features inside the other — a translator in the room. Neobric is the loader itself.
-Fabric Loader and the loaders inside Forge and NeoForge never start; Neobric does their job — finding the
-mods, starting them, running them in order — and tries to do it the way each mod's own loader would. Your
-mods call the real Fabric API and the real Forge and NeoForge code; that part is not re-created. So this is
-not three loaders running side by side: it is one new loader that puts all three kinds of mods, and the
-real code they rely on, into one game.
+**Neobric is the loader itself.** Fabric Loader and the loader inside NeoForge never start; Neobric does
+their job — finding the mods, starting them, running them in order — and tries to do it the way each
+mod's own loader would. Your mods call the real Fabric API and the real NeoForge code; that part is not
+re-created. So this is not two loaders running side by side: it is one new loader that puts both kinds
+of mods, and the real code they rely on, into one game.
 
-But Forge and NeoForge both change Minecraft, often in the same spots, and one game can hold only one
-version of each spot, so Neobric mostly keeps NeoForge's. Its own glue then keeps the other mods working:
-it passes game events on to Forge mods, moves Fabric mods' changes to where the code now sits, and lets
-mods from different loaders hand each other items, fluids and energy. That glue is translation too, and
-it is not finished, which is one reason some mods still fail.
+Neobric's base is NeoForge's patched game. Its own glue then keeps Fabric mods working alongside it:
+it moves Fabric mods' changes to where the code now sits, and lets mods from either loader hand each
+other items, fluids and energy. That glue is translation too, and it is not finished, which is one
+reason some mods still fail.
 
-Connector is mature and Neobric is not, so if Connector already runs the mods you want, use Connector.
+**MinecraftForge is no longer supported.** Neobric used to load MinecraftForge mods as well. That support
+was removed; a jar with only a MinecraftForge build is now refused, and the game tells you so and suggests
+the NeoForge or Fabric build instead. Most mods publish one of those for the same Minecraft version.
+
+Neobric is new and its compatibility work is not finished. If you already have a setup that runs the
+mods you want, there is no need to replace it.
 
 ## How to install
 
@@ -51,7 +70,7 @@ Connector is mature and Neobric is not, so if Connector already runs the mods yo
   afterwards).
 
 You do **not** need to install Minecraft 26.3 first. If you do not have it, the installer downloads it.
-You also do **not** need Fabric, Forge or NeoForge, and you do not need to find any other files: the
+You also do **not** need Fabric or NeoForge, and you do not need to find any other files: the
 installer downloads and builds everything Neobric needs. Your mods still need their own prerequisites as
 usual, for example Fabric API for most Fabric mods.
 
@@ -89,10 +108,10 @@ usual, for example Fabric API for most Fabric mods.
    Leave everything else alone. In particular, leave **Built artifacts** empty — it is only for developers
    who built Neobric's game files from source.
 
-5. **Press Install and wait.** The first install takes several minutes. It is downloading Minecraft's,
-   Forge's and NeoForge's own files and putting them together on your computer, because those files
-   cannot legally be handed out ready-made. Stay connected while it runs. Installing again later reuses
-   what is already on disk and is quick.
+5. **Press Install and wait.** The first install takes several minutes. It is downloading Minecraft's and
+   NeoForge's own files and putting them together on your computer, because those files cannot legally
+   be handed out ready-made. Stay connected while it runs. Installing again later reuses what is already
+   on disk and is quick.
 
 6. **Open your launcher.** A new version called **`26.3-neobric`** is in the list. Start it like any
    other version. PCL2 shows it as a Fabric version; that is expected (see the next section).
@@ -109,7 +128,7 @@ usual, for example Fabric API for most Fabric mods.
 
 ### Where to put mods
 
-**Fabric, Forge and NeoForge mods all go in the same `mods` folder.** Which folder that is depends on
+**Fabric and NeoForge mods both go in the same `mods` folder.** Which folder that is depends on
 your launcher, not on Neobric:
 
 - If your launcher keeps each version separate (often called version isolation; PCL2 and HMCL can do
@@ -124,16 +143,19 @@ Your launcher may call `26.3-neobric` a Fabric version. That is intentional: dur
 that some launchers, such as PCL2, did not offer their built-in mod installation feature for vanilla
 Minecraft versions. Neobric identifies itself as a modded version so that feature is available.
 
-One thing to watch: many mods come as a Fabric build, a Forge build and a NeoForge build. Put **one**
-build of each mod in the folder. If you add more than one, Neobric still runs only one of them. The first
-time this happens it writes its choice to `neobric-mods.txt` next to your `mods` folder, where you can pick
-the other build.
+One thing to watch: many mods come as a Fabric build and a NeoForge build. Put **one** build of each mod
+in the folder. If you add more than one, Neobric still runs only one of them. The first time this happens
+it writes its choice to `neobric-mods.txt` next to your `mods` folder, where you can pick the other build.
 
 The same goes for a prerequisite (library) mod that several of your mods need: one build is usually
-enough, because a Forge or NeoForge mod can normally use the Fabric build of its prerequisite and the
-other way round. Adding the prerequisite for both loaders does not give each mod its own copy: Neobric
-still runs only one. If one mod plugs straight into another (Iris into Sodium, for example), use the same
-loader's build of both. For Sodium, also see *A known crash* below.
+enough, because a NeoForge mod can normally use the Fabric build of its prerequisite and the other way
+round. Adding the prerequisite for both loaders does not give each mod its own copy: Neobric still runs
+only one. If one mod plugs straight into another (Iris into Sodium, for example), use the same loader's
+build of both. For Sodium, also see *A known crash* below.
+
+A mod that ships **only** a MinecraftForge build is refused. Neobric says so when the game starts and
+names the NeoForge or Fabric build to use instead. A jar that ships a MinecraftForge build *and* a Fabric
+or NeoForge one is not refused — the other build is what loads.
 
 ### Did it work?
 
@@ -143,7 +165,7 @@ Select a mod and press **Config**, or double-click the row, to open that mod's o
 
 Fabric mods hand their settings screens to Mod Menu, so a Fabric mod gets a **Config** button in this list
 only when Mod Menu is installed too. With Mod Menu there are **two** mods buttons, on the title screen and in
-the pause menu. Use the one with three squares: it opens settings for all three kinds, while Mod Menu's own
+the pause menu. Use the one with three squares: it opens settings for both kinds, while Mod Menu's own
 button opens settings only for Fabric mods.
 
 ### If something goes wrong
@@ -158,7 +180,7 @@ button opens settings only for Fabric mods.
 | **Continuity loads, but glass still has borders between blocks** | In **Options → Resource Packs**, enable **Default Connected Textures** (included with Continuity). Its built-in packs are optional and are not enabled just by installing the mod. On 0.3.0 the Fabric build of Continuity can still leave the borders after that. That is a Neobric bug. It is fixed in the 0.3.1 beta, a pre-release on the Releases page, but not yet in a regular release. A NeoForge build of Continuity made for your Minecraft version is the other choice. |
 | **The install seems stuck** | Usually a proxy or VPN sitting between you and Mojang's servers. Run the `--doctor` check from the end of *Install*, then try again with the proxy or VPN off. |
 
-Something else? You can report it [here](https://github.com/Ray-T-r/Minecraft-Neobric-mod-loader/issues/new?template=bug_report.yml).
+Something else? You can report it [here](https://github.com/SYSTEM-WIN-ZDY/Neobric/issues/new?template=bug_report.yml).
 
 ### Updating and uninstalling
 
@@ -172,6 +194,9 @@ want to keep. To get the disk space back as well, also delete `.minecraft/.neobr
 `.minecraft/libraries/net/neobric/`.
 
 ## What's new in 0.3.0
+
+> This is the record as it was published for 0.3.0. MinecraftForge support was removed in the 0.4
+> line, so "Forge mod" below no longer applies — those mods now need their NeoForge or Fabric build.
 
 **More mods work.** We picked three batches of about 100 random mods from Modrinth (popular ones and
 random ones, all three kinds) and started the game with each mod on its own. **80.5% loaded without errors
@@ -217,8 +242,8 @@ because there is no screen to ask you on (see *If something goes wrong* above).
 > Most of the code in this repository was generated by AI agents. Please keep that in mind when evaluating the project.
 >
 
-**Your existing Minecraft is not touched.** Neobric installs alongside everything else. Your Fabric,
-Forge and NeoForge setups, your worlds, and your other mod folders are exactly as they were.
+**Your existing Minecraft is not touched.** Neobric installs alongside everything else. Your Fabric
+and NeoForge setups, your worlds, and your other mod folders are exactly as they were.
 
 **Uninstalling is deleting a folder.** Nothing is scattered around your system, and nothing is left
 running when you are not playing.
@@ -250,22 +275,17 @@ Neobric is not affiliated with Mojang, FabricMC, MinecraftForge or NeoForged.
 
 ### For mod developers
 
-**Your mod does not need to change.** It calls the genuine Fabric API, MinecraftForge or NeoForge classes,
+**Your mod does not need to change.** It calls the genuine Fabric API or the genuine NeoForge classes,
 so there is no compatibility layer to code against. I do not want other mods to need changes just to
 work with Neobric. What Neobric re-implements is the loader: class
 loading, mod discovery, load order, the lifecycle, the Mixin service, and Fabric Loader's API (Neobric
 carries Fabric Loader's public API types, which keep FabricMC's copyright, and implements them; Fabric
-Loader itself never runs). The game is different too: the installer builds one merged game jar from both
-Forge families' patches. What this means for your mod:
+Loader itself never runs). The game is NeoForge's patched game. What this means for your mod:
 
-- **The game is one merged jar.** Where MinecraftForge and NeoForge patched the same method (about a
-  thousand of them), only one version was kept: NeoForge's in all but five, MinecraftForge's in those
-  five. An event whose call was lost that way — nearly always a MinecraftForge one, plus a few NeoForge
-  ones such as item tooltips and screen opening — reaches your listener only if Neobric re-emits it, and
-  one without a bridge never fires ([introduction.md §8](introduction.md#8-event-bridges)). Events whose
-  call survived the merge fire as usual. The coremods NeoForge itself ships are not loaded; Neobric
-  applies their rewrites itself.
-- **Mixins are applied to that merged code.** Neobric relaxes mods' mixin configs (`required: false`,
+- **The game is NeoForge's patched jar.** The installer builds it from Minecraft and NeoForge, so every
+  NeoForge patch is present. Events NeoForge fires normally reach your listeners. The coremods NeoForge
+  itself ships are not loaded; Neobric applies their rewrites itself.
+- **Mixins are applied to that patched code.** Neobric relaxes mods' mixin configs (`required: false`,
   `defaultRequire: 0`), so an injector whose target is missing does nothing instead of failing, unless it
   sets `require` itself. It moves an injector whose target moved, and drops a whole mixin when none of its
   targets exist ([§7](introduction.md#7-mixin-on-the-merged-base)).
@@ -279,7 +299,7 @@ Forge families' patches. What this means for your mod:
 More detail:
 
 - [introduction.md](introduction.md) — how Neobric works inside, for developers: boot order, how the
-  three kinds of mods are loaded together, what the installer builds, and how it is tested.
+  the two kinds of mods are loaded together, what the installer builds, and how it is tested.
 - [neobric-kernel/README.md](neobric-kernel/README.md) — a shorter summary of the kernel, which is what
   the installer installs.
 
@@ -287,8 +307,8 @@ To build the kernel from source you need `git` and a JDK 21 or newer. The kernel
 own Gradle build; boot-side compilation does not require the Fabric substrate:
 
 ```bash
-git clone https://github.com/Ray-T-r/Minecraft-Neobric-mod-loader.git
-cd Minecraft-Neobric-mod-loader
+git clone https://github.com/SYSTEM-WIN-ZDY/Neobric.git
+cd Neobric
 cd neobric-kernel && ./gradlew build
 ```
 
@@ -308,11 +328,9 @@ Downloads, assembled jars and instances stay under the ignored `neobric-kernel/.
 Gradle entry points are also available: `prepareDev`, then `runClient` or `runServer` in a separate invocation.
 See [the kernel development guide](neobric-kernel/run/README.md) for configuration and test coverage.
 `check` includes tool self-tests; `integrationTest` rejects skipped assertions and requires the full fixtures.
-Run `./bootstrap.sh` when building the first-generation `forbric-loader/` itself; standalone merge tools
-and the current kernel development workflow do not need it.
 
 ### Licence
 
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). The clean-room boundary is documented in
-[forbric-loader/CREDITS.md](forbric-loader/CREDITS.md) and
-[forbric-loader/MAPPINGS.md](forbric-loader/MAPPINGS.md).
+[docs/CREDITS.md](docs/CREDITS.md) and
+[docs/MAPPINGS.md](docs/MAPPINGS.md).

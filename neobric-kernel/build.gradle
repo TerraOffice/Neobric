@@ -301,6 +301,13 @@ dependencies {
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 	options.release = 21
+	// Production debug info: line numbers and the source file name stay, so a crash report still points at
+	// a line. The local-variable table goes — it is only read by a debugger, and every method's parameter and
+	// local names sit in it, which is the largest debug attribute in this codebase's long methods.
+	// A developer who wants to step through variables passes -Pneobric.fullDebug=true.
+	if (!project.hasProperty('neobric.fullDebug')) {
+		options.debugOptions.debugLevel = 'source,lines'
+	}
 }
 
 // The GAME-side set only compiles when the staged jars exist. Point developers at the pipeline otherwise.

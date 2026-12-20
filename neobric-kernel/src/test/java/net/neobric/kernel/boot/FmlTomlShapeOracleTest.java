@@ -54,7 +54,7 @@ import net.neobric.kernel.discovery.NeobricModDiscoverer;
 import net.neobric.kernel.discovery.LoaderHalfJudge;
 import net.neobric.kernel.discovery.LoaderKind;
 import net.neobric.kernel.discovery.MetadataFailures;
-import net.neobric.kernel.metadata.forge.FmlConfigElements;
+import net.neobric.kernel.metadata.fml.FmlConfigElements;
 
 /**
  * What a mod reads out of a kernel-built {@code IModInfo} has the same value TYPES the mod's own FML would have

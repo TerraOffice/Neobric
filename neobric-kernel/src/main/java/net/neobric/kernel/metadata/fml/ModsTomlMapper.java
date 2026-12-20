@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,9 +24,9 @@ import net.neobric.api.Ecosystem;
 import net.neobric.api.UnifiedDependency;
 import net.neobric.kernel.util.NeobricLog;
 
-/** Maps a parsed Forge {@link ForgeModsToml} into Neobric's unified {@link DiscoveredMod} model. */
-public final class ForgeMetadataMapper {
-	private ForgeMetadataMapper() {
+/** Maps a parsed Forge {@link ModsToml} into Neobric's unified {@link DiscoveredMod} model. */
+public final class ModsTomlMapper {
+	private ModsTomlMapper() {
 	}
 
 	/**
@@ -42,7 +42,7 @@ public final class ForgeMetadataMapper {
 	 *                           MinecraftForge and NeoForge files share one schema), not by the toml contents. There is
 	 *                           no default: the overloads that assumed MinecraftForge went with it.
 	 */
-	public static List<DiscoveredMod> toDiscoveredMods(ForgeModsToml toml, String jarVersion, String source,
+	public static List<DiscoveredMod> toDiscoveredMods(ModsToml toml, String jarVersion, String source,
 			List<String> accessTransformers, List<String> extraMixinConfigs,
 			java.util.function.Predicate<String> mixinConfigPresent, Ecosystem ecosystem) {
 		return toDiscoveredMods(toml, jarVersion, source, accessTransformers, extraMixinConfigs, mixinConfigPresent, config -> false,
@@ -55,7 +55,7 @@ public final class ForgeMetadataMapper {
 	 *                        whose own manifest declares the configs it carries. Dropped from the wrapper either way;
 	 *                        only an absence nothing accounts for is warned about.
 	 */
-	public static List<DiscoveredMod> toDiscoveredMods(ForgeModsToml toml, String jarVersion, String source,
+	public static List<DiscoveredMod> toDiscoveredMods(ModsToml toml, String jarVersion, String source,
 			List<String> accessTransformers, List<String> extraMixinConfigs,
 			java.util.function.Predicate<String> mixinConfigPresent, java.util.function.Predicate<String> carriedByNested,
 			Ecosystem ecosystem) {
@@ -78,13 +78,13 @@ public final class ForgeMetadataMapper {
 
 		List<DiscoveredMod> result = new ArrayList<>();
 
-		for (ForgeModEntry mod : toml.getMods()) {
+		for (ModEntry mod : toml.getMods()) {
 			List<UnifiedDependency> deps = new ArrayList<>();
 
-			for (ForgeDependency dep : mod.getDependencies()) {
+			for (ModsTomlDependency dep : mod.getDependencies()) {
 				String predicate;
 				try {
-					predicate = ForgeVersionRangeTranslator.toFabricPredicate(dep.getVersionRange());
+					predicate = MavenVersionRangeTranslator.toFabricPredicate(dep.getVersionRange());
 				} catch (IllegalArgumentException malformed) {
 					// Stays an error — FML rejects the same range — but one that names whose range it is.
 					throw new IllegalArgumentException("dependency " + dep.getModId() + " of " + mod.getModId()
@@ -134,7 +134,7 @@ public final class ForgeMetadataMapper {
 		return result;
 	}
 	/** One mod's {@code [[mods]]} entry with {@code version} resolved against the jar manifest. */
-	private static java.util.Map<String, Object> resolvedEntry(ForgeModEntry mod, String jarVersion) {
+	private static java.util.Map<String, Object> resolvedEntry(ModEntry mod, String jarVersion) {
 		java.util.Map<String, Object> entry = mod.getConfigElements();
 		if (entry.isEmpty()) return entry;
 		java.util.Map<String, Object> resolved = new java.util.LinkedHashMap<>(entry);

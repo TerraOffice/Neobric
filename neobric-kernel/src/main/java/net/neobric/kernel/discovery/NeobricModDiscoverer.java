@@ -30,10 +30,10 @@ import java.util.zip.ZipEntry;
 import net.neobric.api.DiscoveredMod;
 import net.neobric.api.Ecosystem;
 import net.neobric.kernel.metadata.fabric.FabricModJsonReader;
-import net.neobric.kernel.metadata.forge.EcosystemVersions;
-import net.neobric.kernel.metadata.forge.ForgeMetadataMapper;
-import net.neobric.kernel.metadata.forge.ForgeModsToml;
-import net.neobric.kernel.metadata.forge.ModsTomlParser;
+import net.neobric.kernel.metadata.fml.EcosystemVersions;
+import net.neobric.kernel.metadata.fml.ModsTomlMapper;
+import net.neobric.kernel.metadata.fml.ModsToml;
+import net.neobric.kernel.metadata.fml.ModsTomlParser;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 
@@ -188,7 +188,7 @@ public final class NeobricModDiscoverer {
 		ZipEntry entry = jar.getEntry(manifestPath);
 		if (entry == null) return;
 
-		ForgeModsToml toml;
+		ModsToml toml;
 		try (InputStream in = jar.getInputStream(entry)) {
 			toml = ModsTomlParser.parse(in);
 		} catch (IOException | RuntimeException unreadable) {
@@ -201,7 +201,7 @@ public final class NeobricModDiscoverer {
 		} catch (IOException | RuntimeException unreadable) {
 			Caught.expected(unreadable);
 			failures.add(new MetadataFailures.Failure(jarPath, ecosystem, manifestPath,
-					toml.getMods().stream().map(net.neobric.kernel.metadata.forge.ForgeModEntry::getModId).toList(),
+					toml.getMods().stream().map(net.neobric.kernel.metadata.fml.ModEntry::getModId).toList(),
 					describe(unreadable)));
 		}
 	}
@@ -211,10 +211,10 @@ public final class NeobricModDiscoverer {
 		return message == null || message.isBlank() ? error.getClass().getSimpleName() : message.strip();
 	}
 
-	private static List<DiscoveredMod> mapForgeFamily(JarFile jar, ForgeModsToml toml, Ecosystem ecosystem,
+	private static List<DiscoveredMod> mapForgeFamily(JarFile jar, ModsToml toml, Ecosystem ecosystem,
 			String jarVersion, String source) throws IOException {
 		EcosystemVersions.audit(toml, source);
-		net.neobric.kernel.metadata.forge.LanguageProviders.audit(toml, source);
+		net.neobric.kernel.metadata.fml.LanguageProviders.audit(toml, source);
 
 		// Union of toml-declared ATs and the classic default path (if the jar actually carries it).
 		List<String> accessTransformers = new ArrayList<>(toml.getAccessTransformers());
@@ -238,7 +238,7 @@ public final class NeobricModDiscoverer {
 
 		// Read only when a declared config is missing: most jars carry every config they declare.
 		java.util.Set<String>[] nested = new java.util.Set[1];
-		return ForgeMetadataMapper.toDiscoveredMods(toml, jarVersion, source, accessTransformers,
+		return ModsTomlMapper.toDiscoveredMods(toml, jarVersion, source, accessTransformers,
 				manifestMixins, config -> jar.getEntry(config) != null,
 				config -> (nested[0] == null ? nested[0] = nestedDeclaredConfigs(jar) : nested[0]).contains(config), ecosystem);
 	}

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package net.neobric.kernel.metadata.forge;
+package net.neobric.kernel.metadata.fml;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,8 +36,8 @@ import java.util.List;
  *   <li>multiple comma-joined groups, e.g. {@code "(,1.0],[1.2,)"}, joined with {@code " || "}</li>
  * </ul>
  */
-public final class ForgeVersionRangeTranslator {
-	private ForgeVersionRangeTranslator() {
+public final class MavenVersionRangeTranslator {
+	private MavenVersionRangeTranslator() {
 	}
 
 	public static String toFabricPredicate(String mavenRange) {
