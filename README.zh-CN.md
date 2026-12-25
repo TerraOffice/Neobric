@@ -12,8 +12,8 @@ Neobric 为每个支持的 Minecraft 版本单独发布，每个发布版都只�
 
 | Minecraft | 加载器 | 发布版 |
 | --- | --- | --- |
-| **26.2** | 0.3.18 | [`[26.2]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.2) |
-| **26.3** | 0.3.18 | [`[26.3]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.3) |
+| **26.2** | 0.3.19bate | [`[26.2]`](https://github.com/TerraOffice/Neobric/releases/tag/mc-26.2) |
+| **26.3** | 0.3.19bate | [`[26.3]`](https://github.com/TerraOffice/Neobric/releases/tag/mc-26.3) |
 
 请从与你想要游玩的 Minecraft 版本对应的发布版下载安装器。一个发布版的安装器无法启动另一个版本的游戏。除此之外没有区别：放进 `mods/` 的 mod，就是为那个 Minecraft 版本构建的，和任何加载器一样。
 
@@ -47,7 +47,7 @@ Neobric 还很新，兼容性工作也还没做完。如果你现有的环境已
 
 ### 安装
 
-1. 打开[最新发布版](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/latest)。
+1. 打开[最新发布版](https://github.com/TerraOffice/Neobric/releases/latest)。
 
 2. 把**两个**文件下载到**同一个文件夹**：
 
@@ -116,7 +116,7 @@ Fabric mod 把自己的设置界面交给 Mod Menu 管理，所以只有同时�
 | **Continuity 加载了，但玻璃方块之间仍然有边框** | 在 **选项 → 资源包** 中启用 **Default Connected Textures**（Continuity 自带）。它内置的资源包是可选的，光装上 mod 并不会自动启用。在 0.3.0 上，即使这样做了，Fabric 版的 Continuity 仍可能留下边框。这是 Neobric 的 bug。0.3.1 beta 已经修复（Releases 页面上的预发布版），但还没有进入正式版。另一个选择是使用为你的 Minecraft 版本制作的 NeoForge 版 Continuity。 |
 | **安装好像卡住了** | 通常是你和 Mojang 服务器之间有代理或 VPN。运行*安装*一节末尾的 `--doctor` 检查，然后关掉代理或 VPN 再试一次。 |
 
-遇到其他问题？可以在[这里](https://github.com/SYSTEM-WIN-ZDY/Neobric/issues/new?template=bug_report.yml)反馈。
+遇到其他问题？可以在[这里](https://github.com/TerraOffice/Neobric/issues/new?template=bug_report.yml)反馈。
 
 ### 更新与卸载
 
@@ -197,7 +197,7 @@ Neobric 与 Mojang、FabricMC、MinecraftForge 或 NeoForged 均无关联。
 要从源码构建内核，你需要 `git` 和 JDK 21 或更新版本。内核有自己的 Gradle 构建；引导侧的编译不需要 Fabric 底座：
 
 ```bash
-git clone https://github.com/SYSTEM-WIN-ZDY/Neobric.git
+git clone https://github.com/TerraOffice/Neobric.git
 cd Neobric
 cd neobric-kernel && ./gradlew build
 ```

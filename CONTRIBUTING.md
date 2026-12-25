@@ -17,7 +17,7 @@ English | [简体中文](CONTRIBUTING.zh-CN.md)
 
 ## Reporting a bug
 
-Use the [bug report form](https://github.com/SYSTEM-WIN-ZDY/Neobric/issues/new?template=bug_report.yml).
+Use the [bug report form](https://github.com/TerraOffice/Neobric/issues/new?template=bug_report.yml).
 It asks for three things, and all three matter:
 
 - **What happened and what you expected.** One or two sentences is enough.

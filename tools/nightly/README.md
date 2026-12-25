@@ -70,7 +70,7 @@ in the plist if this Mac differs, then `bootout` and `bootstrap` again.
   test ids and gate verdicts only, never a log line or a local path: the branch is public, and a game log or a
   failing bytecode comparison can carry Mojang code.
 - The commit status `nightly/dev-mac` on `main` commits, next to the CI checks; or
-  `gh api repos/SYSTEM-WIN-ZDY/Neobric/commits/<sha>/statuses`.
+  `gh api repos/TerraOffice/Neobric/commits/<sha>/statuses`.
 - On the Mac: `~/Library/Logs/neobric-nightly.log` (every command the night ran),
   `~/Documents/Neobric-nightly/build/nightly/{integration,gates}.log`, and the per-gate logs in
   `~/Documents/Neobric-nightly/neobric-kernel/build/gates/`. They last until the next night cleans the worktree.
