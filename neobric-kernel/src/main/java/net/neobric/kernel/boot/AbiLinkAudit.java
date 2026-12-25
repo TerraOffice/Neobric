@@ -91,17 +91,37 @@ public final class AbiLinkAudit {
 
 	/** Scans {@code jars}, resolving against {@code jars} themselves plus {@code alsoAgainst} (carriers, base). */
 	public static void scan(List<Path> jars, List<Path> alsoAgainst) {
+		scan(jars, alsoAgainst, null);
+	}
+
+	/** {@link #scan(List, List)} over bytes another audit already read. */
+	public static void scan(List<Path> jars, List<Path> alsoAgainst, GuestClassBytes shared) {
 		if (!enabled()) return;
 		long start = System.nanoTime();
 		List<Path> universe = new ArrayList<>(alsoAgainst);
 		for (Path jar : jars) if (!universe.contains(jar)) universe.add(jar);
-		Set<String> present = classesOf(universe);
-		List<Finding> findings = audit(jars, present, MultiLoaderArbiter::carriesMinecraftForgeHalf);
+		Set<String> present = classesOf(universe, shared);
+		List<Finding> findings = audit(jars, present, MultiLoaderArbiter::carriesMinecraftForgeHalf, shared);
 		synchronized (FINDINGS) {
 			for (Finding f : findings) FINDINGS.put(f.jar(), f);
 			scannedJars += jars.size();
 			scanNanos += System.nanoTime() - start;
 		}
+	}
+
+	/** Every {@code .class} entry name (without the extension) across {@code jars}, read from the index where it holds them. */
+	static Set<String> classesOf(List<Path> jars, GuestClassBytes shared) {
+		if (shared == null) return classesOf(jars);
+		Set<String> present = new HashSet<>();
+		for (Path jar : jars) {
+			Map<String, byte[]> classes = shared.of(jar);
+			if (classes != null) {
+				present.addAll(classes.keySet());
+			} else {
+				present.addAll(classesOf(List.of(jar)));
+			}
+		}
+		return present;
 	}
 
 	/** Every {@code .class} entry name (without the extension) across {@code jars}. */
@@ -131,33 +151,62 @@ public final class AbiLinkAudit {
 	 * for is not judged for its {@code net/minecraftforge/} references. Pure; the test's entry point.
 	 */
 	static List<Finding> audit(List<Path> jars, Set<String> present, Predicate<Path> minecraftForgeHalf) {
+		return audit(jars, present, minecraftForgeHalf, null);
+	}
+
+	/**
+	 * {@link #audit(List, Set, Predicate)} over bytes another audit already read; {@code shared} null, or holding no
+	 * classes of a jar, falls back to reading that jar here.
+	 */
+	static List<Finding> audit(List<Path> jars, Set<String> present, Predicate<Path> minecraftForgeHalf,
+			GuestClassBytes shared) {
 		List<Finding> out = new ArrayList<>();
 		for (Path jar : jars) {
 			boolean setAside = minecraftForgeHalf.test(jar);
-			Set<String> missing = new LinkedHashSet<>();
-			try (ZipFile zip = new ZipFile(jar.toFile())) {
-				for (ZipEntry entry : zip.stream().toList()) {
-					if (!entry.getName().endsWith(".class")) continue;
-					byte[] bytes;
-					try (InputStream in = zip.getInputStream(entry)) {
-						bytes = in.readAllBytes();
-					}
-					if (!ByteScan.containsAny(bytes, NEEDLES)) continue;
-					for (String named : namedClasses(bytes)) {
-						if (setAside && named.startsWith(MINECRAFTFORGE_ROOT)) continue;
-						if (inScope(named) && !present.contains(named)) missing.add(named);
-					}
-				}
-			} catch (IOException | RuntimeException unreadable) {
-				Caught.warn(unreadable, "[Neobric/AbiAudit] could not read %s; it is not audited", jar.getFileName());
+			Map<String, byte[]> sharedClasses = shared == null ? null : shared.of(jar);
+			if (sharedClasses == null) {
+				Set<String> missing = scanJar(jar, present, setAside);
+				if (!missing.isEmpty()) out.add(finding(jar, missing));
 				continue;
 			}
-			if (missing.isEmpty()) continue;
-			String first = missing.iterator().next();
-			out.add(new Finding(jar.getFileName().toString(), first.startsWith("net/neoforged/") ? "NeoForge" : "MinecraftForge",
-					List.copyOf(missing)));
+			Set<String> missing = new LinkedHashSet<>();
+			for (byte[] bytes : sharedClasses.values()) judge(bytes, present, setAside, missing);
+			if (!missing.isEmpty()) out.add(finding(jar, missing));
 		}
 		return out;
+	}
+
+	/** The missing classes of one jar, read here. */
+	private static Set<String> scanJar(Path jar, Set<String> present, boolean setAside) {
+		Set<String> missing = new LinkedHashSet<>();
+		try (ZipFile zip = new ZipFile(jar.toFile())) {
+			for (ZipEntry entry : zip.stream().toList()) {
+				if (!entry.getName().endsWith(".class")) continue;
+				byte[] bytes;
+				try (InputStream in = zip.getInputStream(entry)) {
+					bytes = in.readAllBytes();
+				}
+				judge(bytes, present, setAside, missing);
+			}
+		} catch (IOException | RuntimeException unreadable) {
+			Caught.warn(unreadable, "[Neobric/AbiAudit] could not read %s; it is not audited", jar.getFileName());
+		}
+		return missing;
+	}
+
+	/** Adds to {@code missing} every in-scope class {@code bytes} names that {@code present} does not hold. */
+	private static void judge(byte[] bytes, Set<String> present, boolean setAside, Set<String> missing) {
+		if (!ByteScan.containsAny(bytes, NEEDLES)) return;
+		for (String named : namedClasses(bytes)) {
+			if (setAside && named.startsWith(MINECRAFTFORGE_ROOT)) continue;
+			if (inScope(named) && !present.contains(named)) missing.add(named);
+		}
+	}
+
+	private static Finding finding(Path jar, Set<String> missing) {
+		String first = missing.iterator().next();
+		return new Finding(jar.getFileName().toString(), first.startsWith("net/neoforged/") ? "NeoForge" : "MinecraftForge",
+				List.copyOf(missing));
 	}
 
 	/** Whether {@code internal} is a Forge-family class this audit judges. */

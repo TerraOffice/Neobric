@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -26,6 +27,7 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import net.neobric.api.Ecosystem;
+import net.neobric.kernel.boot.GuestClassBytes;
 import net.neobric.kernel.util.Caught;
 import net.neobric.kernel.util.NeobricLog;
 
@@ -270,8 +272,18 @@ public final class MergedBaseUncalledMethods {
 	 * the method through a {@code CONSTANT_NameAndType} — so it costs one pass over the entries the other guest audits read.
 	 */
 	public static void scanGuests(List<Path> jars) {
+		scanGuests(jars, null);
+	}
+
+	/** {@link #scanGuests(List)} over bytes another audit already read; a jar the index does not hold is read here. */
+	public static void scanGuests(List<Path> jars, GuestClassBytes shared) {
 		if (!MixinFit.asksLiveness() || jars == null) return;
 		for (Path jar : jars) {
+			Map<String, byte[]> sharedClasses = shared == null ? null : shared.of(jar);
+			if (sharedClasses != null) {
+				for (byte[] classBytes : sharedClasses.values()) noteGuest(classBytes);
+				continue;
+			}
 			try (ZipFile zip = new ZipFile(jar.toFile())) {
 				for (ZipEntry entry : zip.stream().toList()) {
 					if (!entry.getName().endsWith(".class")) continue;
