@@ -83,10 +83,22 @@ public final class PortingLayerAudit {
 	 * its only and rightful source, so every hit would be a false one.
 	 */
 	public static Report audit(List<Path> modJars, List<Path> runtimeJars) {
+		return audit(modJars, runtimeJars, null);
+	}
+
+	/** {@link #audit(List, List)} over bytes another audit already read. */
+	public static Report audit(List<Path> modJars, List<Path> runtimeJars, GuestClassBytes shared) {
 		List<Skew> skews = new ArrayList<>();
 		int shadowed = 0;
 		Map<String, byte[]> carrier = new LinkedHashMap<>();
 		for (Path jar : modJars) {
+			Map<String, byte[]> sharedClasses = shared == null ? null : shared.of(jar);
+			if (sharedClasses != null) {
+				for (Map.Entry<String, byte[]> e : sharedClasses.entrySet()) {
+					shadowed += compareOne(jar, e.getKey() + ".class", e.getValue(), runtimeJars, carrier, skews);
+				}
+				continue;
+			}
 			try (ZipFile zip = new ZipFile(jar.toFile())) {
 				for (ZipEntry entry : zip.stream().toList()) {
 					String name = entry.getName();
@@ -96,11 +108,7 @@ public final class PortingLayerAudit {
 					try (InputStream in = zip.getInputStream(entry)) {
 						theirs = in.readAllBytes();
 					}
-					byte[] ours = carrier.computeIfAbsent(name, n -> readFromCarriers(runtimeJars, n));
-					if (ours.length == 0) continue; // port-only: no carrier has it, so nothing shadows it
-					shadowed++;
-					Skew skew = compare(jar, name, theirs, ours);
-					if (skew != null) skews.add(skew);
+					shadowed += compareOne(jar, name, theirs, runtimeJars, carrier, skews);
 				}
 			} catch (IOException unreadable) {
 				Caught.warn(unreadable, "[Neobric/PortAudit] could not read %s; its shadowed classes are not audited",
@@ -110,12 +118,29 @@ public final class PortingLayerAudit {
 		return new Report(shadowed, List.copyOf(skews));
 	}
 
+	/** One shadowed class, when the carrier has it too: 1 when it counts, 0 when the class is port-only. */
+	private static int compareOne(Path jar, String name, byte[] theirs, List<Path> runtimeJars,
+			Map<String, byte[]> carrier, List<Skew> skews) {
+		if (!name.endsWith(".class")) return 0;
+		if (!name.startsWith("net/neoforged/") && !name.startsWith("net/minecraftforge/")) return 0;
+		byte[] ours = carrier.computeIfAbsent(name, n -> readFromCarriers(runtimeJars, n));
+		if (ours.length == 0) return 0; // port-only: no carrier has it, so nothing shadows it
+		Skew skew = compare(jar, name, theirs, ours);
+		if (skew != null) skews.add(skew);
+		return 1;
+	}
+
 	/** Runs the audit and says what it found. Never throws, never refuses a jar. */
 	public static void report(List<Path> modJars, List<Path> runtimeJars) {
+		report(modJars, runtimeJars, null);
+	}
+
+	/** {@link #report(List, List)} over bytes another audit already read. */
+	public static void report(List<Path> modJars, List<Path> runtimeJars, GuestClassBytes shared) {
 		if ("off".equalsIgnoreCase(System.getProperty(SWITCH, "on"))) return;
 		Report report;
 		try {
-			report = audit(modJars, runtimeJars);
+			report = audit(modJars, runtimeJars, shared);
 		} catch (Throwable t) {
 			Caught.warn(t, "[Neobric/PortAudit] audit failed; no shadowed Forge-family class is checked");
 			return;

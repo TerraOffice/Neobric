@@ -351,21 +351,30 @@ public final class KernelBoot {
 		// otherwise surfaces in whichever dependent first calls the API, several lifecycle steps later.
 		List<Path> shadowCandidates = new ArrayList<>(fabricJars);
 		for (Path jar : modJars) if (!shadowCandidates.contains(jar)) shadowCandidates.add(jar);
-		PortingLayerAudit.report(shadowCandidates, runtimeJars);
-		// Which installed mods name a fabric-api surface this boot still switches off; reported after the
-		// catalog is published, so the rows reach load-report.txt.
-		FabricApiModuleLossAudit.scan(shadowCandidates);
-		// Which installed jars read a vanilla field with a descriptor the base no longer declares (NoSuchFieldError
-		// at that access); reported after the catalog is published, so the rows reach load-report.txt.
-		FieldDriftAudit.scan(shadowCandidates);
-		// Which base methods nothing in the game calls an installed mod calls itself: an injector bound
-		// there still runs. Read before Mixin prepares a config, so MixinFit's liveness verdict can ask.
-		net.neobric.kernel.mixin.MergedBaseUncalledMethods.scanGuests(shadowCandidates);
-		// Which installed jars name a Forge-family class that exists in no carrier, not the base and no
-		// installed jar (compiled against another NeoForge/MinecraftForge); reported after the catalog is published.
-		List<Path> abiUniverse = new ArrayList<>(runtimeJars);
-		if (gameJar != null) abiUniverse.add(gameJar);
-		AbiLinkAudit.scan(shadowCandidates, abiUniverse);
+		// The audits below, each given every installed jar's class bytes read once instead of reading them itself.
+		// Measured on 12,707 classes over 64.8 MB, five passes that each opened and read every jar cost 1,994 ms
+		// where one costs 504 ms; the audits' own logic is unchanged. The block scopes the index to the audits: it
+		// holds the bytes whole (up to 256 MB), and the rest of the boot has no use for them.
+		{
+			GuestClassBytes shared = GuestClassBytes.read(shadowCandidates);
+			PortingLayerAudit.report(shadowCandidates, runtimeJars, shared);
+			// Which installed mods name a fabric-api surface this boot still switches off; reported after the
+			// catalog is published, so the rows reach load-report.txt.
+			FabricApiModuleLossAudit.scan(shadowCandidates, shared);
+			// Which installed jars read a vanilla field with a descriptor the base no longer declares
+			// (NoSuchFieldError at that access); reported after the catalog is published, so the rows reach
+			// load-report.txt.
+			FieldDriftAudit.scan(shadowCandidates, shared);
+			// Which base methods nothing in the game calls an installed mod calls itself: an injector bound
+			// there still runs. Read before Mixin prepares a config, so MixinFit's liveness verdict can ask.
+			net.neobric.kernel.mixin.MergedBaseUncalledMethods.scanGuests(shadowCandidates, shared);
+			// Which installed jars name a Forge-family class that exists in no carrier, not the base and no
+			// installed jar (compiled against another NeoForge/MinecraftForge); reported after the catalog is
+			// published.
+			List<Path> abiUniverse = new ArrayList<>(runtimeJars);
+			if (gameJar != null) abiUniverse.add(gameJar);
+			AbiLinkAudit.scan(shadowCandidates, abiUniverse, shared);
+		}
 
 		// The jars of mods/ that are Forge-family mods, and apart from them every jar the boot took out of another jar
 		// (of either ecosystem: fabric-api's modules are among them), which modJars also holds.

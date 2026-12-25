@@ -149,6 +149,20 @@ public final class FabricApiModuleLossAudit {
 		}
 	}
 
+	/** {@link #scan(List)} over bytes another audit already read; a jar the index does not hold is read here. */
+	public static void scan(List<Path> jars, GuestClassBytes shared) {
+		if (!enabled()) return;
+		for (Path jar : jars) {
+			Map<String, byte[]> classes = shared.of(jar);
+			if (classes == null) {
+				scan(List.of(jar));
+				continue;
+			}
+			String name = jar.getFileName().toString();
+			for (byte[] classBytes : classes.values()) note(name, classBytes);
+		}
+	}
+
 	/** Records {@code jarName} under every surface {@code classBytes} names, and whether it implements one. */
 	public static void note(String jarName, byte[] classBytes) {
 		if (jarName == null || classBytes == null || !ByteScan.containsAny(classBytes, NEEDLES)) return;
