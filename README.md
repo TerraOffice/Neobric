@@ -13,8 +13,8 @@ against exactly one of them:
 
 | Minecraft | Loader | Release |
 | --- | --- | --- |
-| **26.2** | 0.3.18 | [`[26.2]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.2) |
-| **26.3** | 0.3.18 | [`[26.3]`](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/tag/mc-26.3) |
+| **26.2** | 0.3.19bate | [`[26.2]`](https://github.com/TerraOffice/Neobric/releases/tag/mc-26.2) |
+| **26.3** | 0.3.19bate | [`[26.3]`](https://github.com/TerraOffice/Neobric/releases/tag/mc-26.3) |
 
 Download the installer from the release that matches the Minecraft version you want to play. An
 installer from one release cannot start the other version's game. Nothing else is different: the mods
@@ -76,7 +76,7 @@ usual, for example Fabric API for most Fabric mods.
 
 ### Install
 
-1. Open the [latest release](https://github.com/SYSTEM-WIN-ZDY/Neobric/releases/latest).
+1. Open the [latest release](https://github.com/TerraOffice/Neobric/releases/latest).
 
 2. Download **two** files into the **same folder**:
 
@@ -180,7 +180,7 @@ button opens settings only for Fabric mods.
 | **Continuity loads, but glass still has borders between blocks** | In **Options → Resource Packs**, enable **Default Connected Textures** (included with Continuity). Its built-in packs are optional and are not enabled just by installing the mod. On 0.3.0 the Fabric build of Continuity can still leave the borders after that. That is a Neobric bug. It is fixed in the 0.3.1 beta, a pre-release on the Releases page, but not yet in a regular release. A NeoForge build of Continuity made for your Minecraft version is the other choice. |
 | **The install seems stuck** | Usually a proxy or VPN sitting between you and Mojang's servers. Run the `--doctor` check from the end of *Install*, then try again with the proxy or VPN off. |
 
-Something else? You can report it [here](https://github.com/SYSTEM-WIN-ZDY/Neobric/issues/new?template=bug_report.yml).
+Something else? You can report it [here](https://github.com/TerraOffice/Neobric/issues/new?template=bug_report.yml).
 
 ### Updating and uninstalling
 
@@ -309,7 +309,7 @@ To build the kernel from source you need `git` and a JDK 21 or newer. The kernel
 own Gradle build; boot-side compilation does not require the Fabric substrate:
 
 ```bash
-git clone https://github.com/SYSTEM-WIN-ZDY/Neobric.git
+git clone https://github.com/TerraOffice/Neobric.git
 cd Neobric
 cd neobric-kernel && ./gradlew build
 ```

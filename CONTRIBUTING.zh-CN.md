@@ -12,7 +12,7 @@ Neobric 是一个处于 0.3.18 版本的研究项目。欢迎各种形式的贡�
 
 ## 报告缺陷
 
-请使用 [bug 报告表单](https://github.com/SYSTEM-WIN-ZDY/Neobric/issues/new?template=bug_report.yml)。它要求三项内容，三项都很重要：
+请使用 [bug 报告表单](https://github.com/TerraOffice/Neobric/issues/new?template=bug_report.yml)。它要求三项内容，三项都很重要：
 
 - **发生了什么，你期望什么。** 一两句话即可。
 - **如何重现。** 涉及哪些 mod，问题出现前你做了什么。

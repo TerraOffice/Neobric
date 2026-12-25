@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Before opening an issue
-    url: https://github.com/SYSTEM-WIN-ZDY/Neobric/blob/release-26.2/CONTRIBUTING.md
+    url: https://github.com/TerraOffice/Neobric/blob/release-26.2/CONTRIBUTING.md
     about: How to report a problem, what to include, and what is not accepted here.
   - name: Which release should I use?
-    url: https://github.com/SYSTEM-WIN-ZDY/Neobric#supported-versions
+    url: https://github.com/TerraOffice/Neobric#supported-versions
     about: Neobric ships a separate release for each Minecraft version. Check this before reporting.
   - name: Common problems
-    url: https://github.com/SYSTEM-WIN-ZDY/Neobric#readme
+    url: https://github.com/TerraOffice/Neobric#readme
     about: The "If something goes wrong" table covers missing prerequisites, mods that do nothing, and the known Sodium crash.
