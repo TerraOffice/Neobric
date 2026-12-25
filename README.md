@@ -249,8 +249,10 @@ and NeoForge setups, your worlds, and your other mod folders are exactly as they
 running when you are not playing.
 
 **Nothing is hidden.** All the source code is here and the licence is Apache-2.0. This repository
-contains no Minecraft, Forge or NeoForge code — all of that is fetched from their own servers and
-assembled on your machine when you install.
+contains no Minecraft or NeoForge code — all of that is fetched from their own servers and assembled
+on your machine when you install. The one thing that is in here is Fabric Loader's public API types
+(`net.fabricmc.api` and `net.fabricmc.loader.api`), which keep FabricMC's copyright and are there
+because a mod's bytecode names them. Fabric Loader's own implementation is not in here and never runs.
 
 And what we do **not** promise:
 

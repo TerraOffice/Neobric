@@ -227,7 +227,7 @@ server rejects `--gameDir`, so `KernelBoot` strips it on that side. The game ver
    carrier, base or installed jar).
 10. **Class loader** — `new NeobricClassLoader(owned, bootLoader)`, rescue jars, jar families,
     `LoaderProbePolicy.bindGuestLoader`, `KernelFabricLauncher.install` (a mod's `addToClassPath` lands here).
-11. **Transform chain** — 94 `chain.register(…)` call sites (§6).
+11. **Transform chain** — 99 `chain.register(…)` call sites in `KernelBoot` (§6).
 12. `loader.setTransformer((name, bytes) -> chain.applyBeforeMixin(name, bytes, ctx))`; the context class loader
     becomes the game loader;
     `KernelLifecycle` and `LootTableEventDispatch` are bound; `KernelLoadReport` and
@@ -390,8 +390,8 @@ Fabric and NeoForge need opposite states in the constructor, so the kernel has t
 - `discovery.NeobricModDiscoverer` classifies a jar by descriptor — `fabric.mod.json`, `META-INF/mods.toml`,
   `META-INF/neoforge.mods.toml` — and reports *every* manifest a jar carries. Which one loads is policy (§4.2); a
   MinecraftForge manifest is read only so the refusal can judge the jar (§5.3).
-- `metadata.forge.ModsTomlParser` (clean-room; NightConfig for TOML lexing) with `ForgeModsToml`,
-  `ForgeModEntry`, `ForgeDependency`; `ForgeVersionRangeTranslator` turns Maven ranges into Fabric-style
+- `metadata.fml.ModsTomlParser` (clean-room; NightConfig for TOML lexing) with `ModsToml`, `ModEntry`,
+  `ModsTomlDependency`; `MavenVersionRangeTranslator` turns Maven ranges into Fabric-style
   predicates, so `net.neobric.api.UnifiedDependency` has one dialect (`VersionPredicate` evaluates it).
   `UnifiedDependency` also keeps the two axes Fabric has no word for: ordering (`BEFORE`/`AFTER`) and side scope.
 - `fabric.FabricModMetadataParser` is the full `fabric.mod.json` v1 reader (entrypoints incl. adapter form, `jars`,
@@ -747,7 +747,7 @@ is left is the judgement and the refusal:
 `predepends` topologically, then `sortIndex`, then registration order. `MIXIN` is terminal and cannot be registered
 into the chain. On 26.2 nothing is registered in `RAW_PATCH` or `DEOBF_REMAP`.
 
-What `KernelBoot` registers (94 call sites; some conditional):
+What `KernelBoot` registers (99 call sites; some conditional):
 
 | Phase | Registered |
 | --- | --- |
