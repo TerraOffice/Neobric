@@ -163,7 +163,7 @@ Fabric mod 把自己的设置界面交给 Mod Menu 管理，所以只有同时�
 
 **卸载就是删掉一个文件夹。** 它不会在你的系统里到处留下东西，你不玩游戏时也不会有任何东西在运行。
 
-**没有任何隐藏。** 所有源代码都在这里，许可证是 Apache-2.0。本仓库不包含任何 Minecraft、Forge 或 NeoForge 的代码——这些都是在你安装时从它们各自的服务器上获取，并在你的机器上组装的。
+**没有任何隐藏。** 所有源代码都在这里，许可证是 Apache-2.0。本仓库不包含任何 Minecraft 和 NeoForge 的代码——这些都是在你安装时从它们各自的服务器上获取，并在你的机器上组装的。唯一例外是 Fabric Loader 的公开 API 类型（`net.fabricmc.api` 和 `net.fabricmc.loader.api`），它们保留 FabricMC 的版权，放在这里是因为 mod 的字节码里写着这些名字。Fabric Loader 本身的实现不在本仓库里，也从不运行。
 
 我们**不**承诺的是：
 

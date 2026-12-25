@@ -3,50 +3,53 @@ Copyright 2026 The Neobric Project
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This repository contains four modules, all Apache-2.0:
+This repository contains two modules, all Apache-2.0:
 
     neobric-kernel/            the sovereign kernel — the current loader, which
-                               runs Fabric, MinecraftForge and NeoForge mods in
-                               one instance
+                               runs Fabric and NeoForge mods in one instance
     neobric-kernel-installer/  the standalone installer for the kernel; it builds
                                the game artifacts on the user's own machine
-    forbric-loader/            the first-generation loader, kept as a differential
-                               oracle and still built by CI
-    neobric-installer/         the standalone installer for that first-generation
-                               loader
 
 ================================================================================
-forbric-loader
+What is in this repository, and what is not
 ================================================================================
-forbric-loader is built against Fabric Loader, which is licensed under the
-Apache License, Version 2.0.
+No Minecraft, NeoForge or MinecraftForge code is in this repository. Those are
+downloaded and assembled on the user's own machine at install time (see the
+neobric-kernel-installer section below); they are never published by this
+project.
+
+The one exception is Fabric Loader's public API surface, which IS in this
+repository. Mod bytecode refers to net.fabricmc.loader.api.FabricLoader and the
+net.fabricmc.api interfaces by their exact names, so those types have to exist
+under those names for a mod to link. The kernel therefore carries:
+
+    src/main/java/net/fabricmc/api/               7 files, verbatim from Fabric
+    src/main/java/net/fabricmc/loader/api/        Loader, keeping FabricMC's
+    src/main/java/net/fabricmc/loader/launch/     copyright header
+    src/main/java/net/fabricmc/loader/impl/util/version/StringVersion.java
+
+Fabric Loader is licensed under the Apache License, Version 2.0.
 
     Fabric Loader
     Copyright 2016 FabricMC
     https://github.com/FabricMC/fabric-loader
 
-That substrate is NOT vendored into this repository. bootstrap.sh checks it out
-as a sibling directory at the pinned upstream release and applies
-forbric-loader/patches/fabric-loader/; forbric-loader/build.gradle then compiles
-its source roots alongside Neobric's own, so a jar built from this repository
-contains compiled FabricMC code.
-
-The substrate attribution, the clean-room statement for the Forge-side code, the
-no-MCP-mapping-data statement, and the list of bundled third-party dependencies
-and their licences are in forbric-loader/NOTICE. That file governs what a built
-loader jar redistributes; it is not restated here.
-
-See also forbric-loader/CREDITS.md (provenance) and forbric-loader/MAPPINGS.md
-(mapping sources).
+Fabric Loader's own implementation (its loader, launcher and mod-discovery code)
+is NOT in this repository and never runs. The other classes under
+net.fabricmc.loader.impl/ in the kernel are Neobric's own code, written to the
+names mods reach for by reflection; each keeps "Copyright 2026 The Neobric
+Project" and forwards to the kernel's own loader (net.neobric.kernel.fabric.
+KernelFabricLoader) instead of doing any loading itself. The one exception in
+that package tree is impl/util/version/StringVersion.java, listed above.
 
 ================================================================================
 neobric-kernel
 ================================================================================
-The kernel does NOT compile the Fabric Loader substrate. It vendors only the
-small mod-facing net.fabricmc surface it needs — those files keep their original
-FabricMC copyright headers — and is otherwise its own clean-room code.
+The kernel does not compile the Fabric Loader substrate. It vendors only the
+mod-facing net.fabricmc surface described above — those files keep their
+original FabricMC copyright headers — and is otherwise its own clean-room code.
 
-Its substrate attribution, its clean-room statement for the Forge-side code, its
+The kernel's substrate attribution, its clean-room statement, its
 no-MCP-mapping-data statement and its list of bundled third-party dependencies
 and their licences are in neobric-kernel/NOTICE. That file governs what a built
 kernel jar redistributes; it is not restated here.
@@ -59,11 +62,3 @@ BUILDS, on the user's own machine, artifacts that are not part of this
 repository — game files from Mojang and the Forge-family runtime jars — each of
 which keeps its own licence and its publisher's terms. Those artifacts are never
 published by this project.
-
-================================================================================
-neobric-installer
-================================================================================
-neobric-installer is Neobric's own code and depends on no third-party libraries
-(pure JDK). At install time it downloads and stages artifacts that are not part
-of this repository — game files from Mojang and Forge-family runtime jars — each
-of which keeps its own licence and its publisher's terms.
